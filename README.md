@@ -62,10 +62,7 @@
 
 ### 启动服务
 ```bash
-# 方式一：双击启动
-双击 start_server.bat
-
-# 方式二：命令行启动
+# 源码启动
 python run_server.py
 ```
 
