@@ -1,0 +1,18 @@
+{
+  "_说明": "数据库连接配置模板（复制为项目根 config_db.json 后按服务器实际改）。三级优先级：环境变量 > 本文件 > 代码内置默认。改完重启服务生效。",
+
+  "db": {
+    "_说明": "SQL Server 连接配置。Windows 集成登录(trusted_connection=true)需服务账号在 SQL Server 里被授权；跨机器/服务账号建议改用 sa 账号 + sa_password_env。",
+    "driver": "ODBC Driver 18 for SQL Server",
+    "server": ".\\SQLEXPRESS",
+    "database": "FurnitureCADDB",
+    "trusted_connection": true,
+    "encrypt": true,
+    "trust_server_certificate": true,
+    "sa_user": "<DB_USER>",
+    "sa_password_env": "CAD_BOM_SA_PWD",
+    "sa_password": "",
+    "timeout": 30,
+    "login_timeout": 15
+  }
+}

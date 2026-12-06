@@ -1,0 +1,124 @@
+# ─────────────────────────────────────────────────────────────
+# 本地配置与密钥（绝不入库）
+# ─────────────────────────────────────────────────────────────
+config_app.json
+config_db.json
+config_erp.json
+config_storage.json
+config_overlay.json
+config_overlay.json.last-good
+*.local.json
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# ─────────────────────────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ─────────────────────────────────────────────────────────────
+# 运行产物 / 日志 / 导出
+# ─────────────────────────────────────────────────────────────
+logs/
+data/
+# 例外：解析规则目录是前端单一真源，需随代码入库（其余 data/ 仍忽略）
+!web/static/data/
+!web/static/data/rule_catalog.json
+导出/
+outputs/
+.cache/
+.screenshots/
+*.log
+*.lock
+
+# ─────────────────────────────────────────────────────────────
+# 构建与打包
+# ─────────────────────────────────────────────────────────────
+build/
+dist/
+dist_*/
+*.spec
+!deploy/exe/build_exe.spec
+*.exe
+*.msi
+
+# ─────────────────────────────────────────────────────────────
+# 第三方与大型资源（按需自行下载）
+# ─────────────────────────────────────────────────────────────
+FreeCAD/
+libredwg-0.14.8599-win64/
+refs/
+samples/
+node_modules/
+# 参考项目（同业务另一套实现，336MB/180 py）—— 只作对照学习，绝不入库/入产物
+_cadtobom_ref/
+cadtobom_ref/
+
+# ─────────────────────────────────────────────────────────────
+# 临时 / 诊断 / 办公文件
+# ─────────────────────────────────────────────────────────────
+_tmp_*.py
+debug/
+schema_dump.txt
+~$*.xlsx
+~$*.docx
+*.tmp
+*.bak
+*.pdf
+*.docx
+CHANGELOG.md
+.workbuddy/
+
+# 本地规则运行副本；只提交可复现的基线和示例配置
+config/*
+!config/
+!config/bom_rules.json
+!config/bom_rules.default.json
+!config/bom_rules.type_match_legacy.json
+!config/bom_rules.type_match_legacy.default.json
+!config/erp_process_map.json
+!config/sourcing_platforms.example.json
+config/_archive_bom_rules/
+config/*.backup*
+config/bom_rules.json
+config/bom_rules.type_match_legacy.json
+config/erp_process_map.json
+docs/*
+!docs/__init__.py
+!docs/doc_generator.py
+!docs/解析模式说明.py
+
+# 本地工作区 / 对照项目 / 诊断脚本
+vendor/
+skills/
+_scratch/
+_tools/
+_diag_*.py
+_v.py
+out.step
+ERP报文_*/
+解析结果/
+uploads/
+redis/
+*.zip
+deploy/exe/.release_config/
+
+# ─────────────────────────────────────────────────────────────
+# 工具与会话
+# ─────────────────────────────────────────────────────────────
+.deepworks/tmp/
+.idea/
+.vscode/
+course_notes/videos/

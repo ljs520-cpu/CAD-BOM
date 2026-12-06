@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数夫图生BOM</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=20261125">
+<link rel="stylesheet" href="/workbench.css?v=20261203bor1">
+<link rel="stylesheet" href="/workbench-custom.css?v=20261206code1">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="brand-logo" src="/logo.png" alt="数夫 SOFOR">
+      <div class="brand-divider"></div>
+      <div class="brand-context">数夫图生BOM</div>
+    </div>
+    <nav class="navrow" aria-label="主菜单">
+      <div class="navrow-inner">
+        <a class="navlink" href="javascript:void(0)" id="navBasic" title="基础数据：产品 / 部件 / 材料 / 其他 / 数据表">基础数据</a>
+        <a class="navlink" href="javascript:void(0)" id="navSync" title="拉取 ERP 主数据：单位 / 分类 / 颜色 / 产品 / 部件资料 / 部件分类库 / 工序 / 物料 / 模板">同步</a>
+        <div class="nav-settings" id="navSettings">
+          <a class="navlink" href="javascript:void(0)" id="settingsTrigger">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg>
+            设置
+            <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg>
+          </a>
+          <div class="settings-panel" id="settingsPanel">
+            <a href="javascript:void(0)" data-subpage="rules">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+              <span>解析规则</span>
+            </a>
+            <!-- 2026-11-28（用户口径「菜单删除专家匹配规则的按钮显示」）：
+                 设置菜单不再单列「专家匹配规则」入口；该类别仍在「解析规则」页左侧可选，
+                 后端自动匹配逻辑与规则数据都不动，只去掉这个重复的菜单按钮。 -->
+            <a href="javascript:void(0)" data-subpage="skills">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 4.9 4.9 2-4.9 2L12 16.8l-2-4.9L5.1 9.9l4.9-2z"/><path d="M18 15l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z"/></svg></span>
+              <span>专家 · 技能</span>
+            </a>
+            <a href="javascript:void(0)" data-subpage="cfg">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 3.8v10l-7 3.8-7-3.8v-10z"/><path d="M5 7l7 3.8 7-3.8M12 10.8v10"/></svg></span>
+              <span>模型</span>
+            </a>
+            <a href="javascript:void(0)" data-subpage="knowledge">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-3 2.2 2.2L17 10l3 3"/><circle cx="9" cy="9" r="1.2"/></svg></span>
+              <span>知识库</span>
+            </a>
+            <a href="javascript:void(0)" data-subpage="sourcing">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.2l1.4-2h6.8l1.4 2H20v10.5H4z"/><circle cx="12" cy="12.6" r="3.1"/></svg></span>
+              <span>舆情管理 · 以图搜同款</span>
+            </a>
+            <div class="settings-sep"></div>
+            <a href="javascript:void(0)" id="settingsSync">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10"/><path d="M8.2 9.6L12 13.4l3.8-3.8"/><path d="M4.5 16.5v2.2a1.6 1.6 0 001.6 1.6h11.8a1.6 1.6 0 001.6-1.6v-2.2"/></svg></span>
+              <span>拉取 ERP</span>
+            </a>
+          </div>
+        </div>
+        <a class="navlink" href="javascript:void(0)" id="navLog" title="运行日志：数据拉取失败原因 / 每一步明细">日志</a>
+      </div>
+    </nav>
+    <div class="top-right">
+      <span class="engine-accset" id="engineAccountSet"></span>
+      <button class="user-pill" id="userPill" type="button" title="用户登录 / 切换用户"><span class="user-avatar" id="operatorAvatar">操</span><span id="operatorLabel">登录</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ★ 2026-11-27（用户口径「当前文件、当前历史放入悬浮栏位，栏位可以拖动」）：
+     顶部不再占位，当前文件 + 读取历史的入口收进这个可拖动的悬浮栏；
+     位置记在 localStorage，刷新页面还在原地。 -->
+<aside class="file-float" id="fileFloat" aria-label="当前文件悬浮栏">
+  <div class="ff-head">
+    <div class="ff-grip" id="fileFloatGrip" title="按住拖动悬浮栏（双击回到默认位置）">
+      <span class="ff-dots">⋮⋮</span><span class="ff-label">拖动</span>
+    </div>
+    <button class="ff-min" id="fileFloatMin" type="button" title="收起为悬浮按钮" aria-label="收起悬浮栏">−</button>
+  </div>
+  <a class="file-context" href="javascript:void(0)" id="navCurrent" title="回到当前步骤">
+    <div>
+      <div class="file-kicker">CURRENT FILE</div>
+      <div class="file-name" id="currentFile">尚未选择图纸</div>
+    </div>
+    <span class="stored-pill wait" id="recordPill">待选择</span>
+  </a>
+  <div class="ff-actions">
+    <button class="btn primary ff-history" id="navHistory" type="button" title="读取后端解析历史">选择历史图纸</button>
+  </div>
+  <div class="bom-drawing-rail off" id="bomDrawingRail" role="toolbar" aria-label="图纸操作">
+    <img class="rail-thumb" id="railThumb" alt="当前图纸" title="查看图纸大图">
+    <button class="rail-btn blue" id="railOpen" type="button" title="图纸大图">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.2" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><path d="M4.6 17.5l4.4-4.2 3.3 3 2.6-2.4 4.7 3.6"/></svg>
+    </button>
+    <button class="rail-btn" id="railAsm" type="button" title="总装示意图（右侧浮窗打开）">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+    </button>
+    <button class="rail-btn" id="railPrev" type="button" title="上一张图纸">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+    <button class="rail-btn" id="railNext" type="button" title="下一张图纸">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" id="railExpand" type="button" title="全屏查看当前图纸">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+    </button>
+  </div>
+</aside>
+
+<main class="wrap">
+    <!-- ★ 2026-11-28（用户口径「上传新图纸放出来，不需要再点弹窗，且在最上面」）：
+         上传入口从 modal 改成页内常驻面板，始终在 ① 页最上方；拖拽/点击即可选文件。 -->
+    <section class="panel upload-inline" id="uploadModal">
+      <div class="panel-head upload-inline-head">
+        <h3>上传新图纸</h3>
+      </div>
+      <div class="panel-body">
+        <div class="upload-drop" id="uploadDrop">
+          <div class="cloud">↑</div>
+          <b>拖拽图纸到这里，或点击选择</b>
+          <span>DWG / DXF / PDF / PNG / JPG / JPEG / WEBP / BMP · ≤ 50 MB</span>
+          <input type="file" id="uploadFile" accept=".dwg,.dxf,.pdf,.png,.jpg,.jpeg,.webp,.bmp" style="display:none">
+        </div>
+        <div class="upload-preview" id="uploadPreview"></div>
+        <!-- 解析模式 / 默认专家 / 解析策略：按用户口径保留后端默认自动匹配，不再展示任何手工控件。 -->
+        <div class="upload-fields upload-hidden-controls" aria-hidden="true">
+          <div class="field">
+            <label for="uploadMode">解析模式</label>
+            <select id="uploadMode" class="gap-input">
+              <option value="auto">自动判断（推荐）</option>
+              <option value="cad">图纸模式识别（DWG / DXF / 矢量 PDF）</option>
+              <option value="img">以图识别 BOM（图片 / 扫描件）</option>
+              <option value="vlm">VLM 视觉大模型</option>
+            </select>
+          </div>
+          <div class="upload-hint" id="uploadModelHint"></div>
+          <div class="field full">
+            <label>默认专家 <span class="upload-multi">自动匹配</span></label>
+            <div class="skill-picker" id="uploadExpertAuto"></div>
+            <div class="upload-hint" id="uploadExpertHint"></div>
+          </div>
+          <div class="field full">
+            <label>解析策略</label>
+            <div class="skill-picker" id="uploadStrategyChips"></div>
+            <div class="upload-hint" id="uploadStrategyHint"></div>
+          </div>
+        </div>
+        <div class="upload-inline-actions">
+          <div class="upload-model-mini">
+            <label for="uploadModel">模型</label>
+            <select id="uploadModel" class="gap-input"><option value="">加载模型…</option></select>
+          </div>
+          <div class="upload-action-buttons">
+            <!-- 2026-11-30 用户口径：文件选完就自动上传并检查，不再让用户点第二次。 -->
+            <span class="upload-auto-hint">选择文件后自动上传并检查</span>
+            <button class="btn primary hidden" id="uploadConfirm" type="button" disabled hidden>上传并检查</button>
+            <button class="btn" id="uploadCancel" type="button">清空选择</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- ★ 2026-11-29 还原（用户口径「步骤栏代码还原，还是原来位置和收缩功能」）：
+       恢复左侧固定竖排步骤条 + 折叠按钮；后续不要再改成顶部横向。 -->
+  <nav class="stepper step-rail" id="stepper" aria-label="BOM 流程">
+    <div class="step-rail-head">
+      <span>流程</span>
+      <button class="step-rail-toggle" id="stepRailToggle" type="button" title="收起 / 展开步骤条" aria-label="收起步骤条">‹</button>
+    </div>
+    <button class="step active" data-step="1" type="button">
+      <span class="step-no">1</span>
+      <span class="step-copy"><span class="step-title">①图纸体检</span><span class="step-state" id="stepState1">当前阶段</span></span>
+      <span class="step-arrow">↓</span>
+    </button>
+    <button class="step locked" data-step="2" type="button">
+      <span class="step-no">2</span>
+      <span class="step-copy"><span class="step-title">②AI解析</span><span class="step-state" id="stepState2">待开始</span></span>
+      <span class="step-arrow">↓</span>
+    </button>
+    <button class="step locked" data-step="3" type="button">
+      <span class="step-no">3</span>
+      <span class="step-copy"><span class="step-title">③BOM校验</span><span class="step-state" id="stepState3">待解析</span></span>
+      <span class="step-arrow">↓</span>
+    </button>
+    <button class="step locked" data-step="4" type="button">
+      <span class="step-no">4</span>
+      <span class="step-copy"><span class="step-title">④生成BOM</span><span class="step-state" id="stepState4">待校验</span></span>
+      <span class="step-arrow">↓</span>
+    </button>
+    <button class="step revoke locked" data-step="5" type="button">
+      <span class="step-no">5</span>
+      <span class="step-copy"><span class="step-title">⑤撤回BOM</span><span class="step-state" id="stepState5">ERP 侧未开放</span></span>
+    </button>
+  </nav>
+
+  <section class="workflow-card">
+    <div class="flow-gate" id="flowGate">
+      <div class="flow-copy">
+        <div class="flow-signal" id="flowSignal">1</div>
+        <div class="flow-main">
+          <div class="flow-title"><span id="flowTitle">先上传图纸，或选择一条历史解析记录</span><span class="flow-state wait" id="flowState">待开始</span></div>
+          <div class="flow-detail" id="flowDetail"></div>
+        </div>
+      </div>
+      <div class="flow-actions">
+        <button class="btn ghost" id="flowSecondary" type="button" style="display:none">—</button>
+        <button class="btn" id="flowRecheck" type="button" style="display:none">重新体检</button>
+        <button class="btn primary" id="flowPrimary" type="button">选择历史图纸</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 1 图纸检查 ================= -->
+  <section class="page step-page show" id="stepPage1" data-step-page="1">
+    <div class="grid-2-1">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>图纸预览</h3></div>
+          <span class="tag ok" id="previewHealth">待检查</span>
+        </div>
+        <div class="panel-body" style="padding-top:0">
+          <div class="drawing-preview" id="drawingPreview">
+            <div class="preview-badge" id="previewBadge">图纸预览</div>
+            <img id="previewImg" alt="图纸预览" style="display:none">
+            <div class="empty-state" id="previewEmpty">
+              <div class="empty-icon">□</div>
+              <b>尚未选择图纸</b>
+              <span>上传一张图纸，或选择历史记录查看已解析图纸</span>
+            </div>
+            <div class="preview-zoom" id="previewZoom" style="display:none">
+              <button type="button" id="btnZoomOut" title="缩小">−</button>
+              <button type="button" id="btnZoomIn" title="放大">＋</button>
+            </div>
+          </div>
+          <div class="file-strip">
+            <div><small>当前文件</small><b id="stripFile">—</b></div>
+            <div><small>解析来源</small><b id="stripSource">—</b></div>
+            <div><small>页数 / 图框</small><span class="strip-page-row"><b id="stripPages">—</b><span class="strip-page-nav"><button type="button" class="strip-page-btn" id="stripPagePrev" title="上一张图纸" disabled>‹</button><button type="button" class="strip-page-btn" id="stripPageNext" title="下一张图纸" disabled>下一页 ›</button></span></span></div>
+            <div><small>最近更新</small><b id="stripUpdated">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>体检结论</h3></div>
+          <div class="quality-head-actions">
+            <a class="btn ghost tiny" id="previewStandard" href="/api/drawing/standard/pdf" target="_blank" rel="noopener" title="在线预览规范 PDF">预览规范</a>
+            <button class="btn primary health-detail-btn" id="btnHealthDetail" type="button">📋 体检明细</button>
+            <div class="score-big" id="scoreBig">—<span>/100</span></div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="score-line">
+            <div class="score-copy" id="scoreCopy"></div>
+          </div>
+          <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+          <div class="check-list" id="recordChecks">
+            <div class="empty-state small"><b>还没有检查结果</b><span>上传图纸或选择历史记录后显示。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ 2026-11-28（用户口径「体检明细做成一个按钮的弹窗，按钮要明显」）：
+         原常驻面板已收进 #healthModal；按钮在「体检结论」卡片头 #btnHealthDetail。 -->
+  </section>
+
+  <!-- 体检明细弹窗（2026-11-28：从常驻面板收成按钮弹窗，按钮见 #btnHealthDetail） -->
+  <div class="modal-mask" id="healthModal">
+    <div class="modal health-modal">
+      <div class="upload-head">
+        <div>
+          <div class="sync-kicker">DRAWING HEALTH</div>
+          <h3>体检明细</h3>
+          <p>产品身份 / 部件结构 / 尺寸证据 / 矢量几何与出图结论；点「体检明细」随时查看。</p>
+        </div>
+        <div class="health-head-right">
+          <span class="tag idle" id="recordHealth">待检查</span>
+          <button class="upload-close" id="healthClose" type="button">×</button>
+        </div>
+      </div>
+      <div class="panel-body health-body">
+        <div class="check-grid">
+          <div class="check-tile"><b>产品身份</b><span id="checkProduct">—</span></div>
+          <div class="check-tile"><b>部件 / 结构</b><span id="checkParts">—</span></div>
+          <div class="check-tile"><b>尺寸证据</b><span id="checkDims">—</span></div>
+        </div>
+        <div id="qualityDetails" class="quality-details"></div>
+        <div class="notice blue" id="checkNote" style="display:none"></div>
+        <div id="preflightBox" class="preflight-box"></div>
+        <!-- 家具多视图结构骨架：后端 structure.json 直接渲染，前端不做尺寸/统计推导 -->
+        <div id="structureBox" class="structure-box" style="display:none"></div>
+        <!-- ★ 2026-11-29（用户口径：尺寸取不到 / 名称不知道 / 材质不确定可人工填写，
+             人工确认优先级最大，体检完弹出来编辑，弹窗里能进入下一步） -->
+        <div class="manual-confirm-box" id="manualConfirmBox">
+          <div class="qd-title">快检结论 / 人工确认 <span id="manualConfirmStat">① 先报明确与不明 · 人工值优先级最高</span></div>
+          <div id="manualConfirmBody"><div class="empty-state small"><b>加载中…</b><span>读取本图纸可人工确认项。</span></div></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <span class="gap-fix-hint" id="manualConfirmHint">①快检只报明确 / 不明；③BOM 校验才做 ERP / 单价 / 物料库重度检查</span>
+        <button class="btn" id="healthCloseFooter" type="button">关闭</button>
+        <button class="btn" id="manualConfirmSave" type="button">保存人工确认</button>
+        <button class="btn primary" id="healthNextStep" type="button">进入下一步 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2 AI 解析 ================= -->
+  <section class="page step-page" id="stepPage2" data-step-page="2">
+    <div class="grid-2-1">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>解析进度</h3><div class="sub" id="parseSub">等待解析任务</div></div>
+          <div class="right"><span class="tag warn" id="parseStatusTag">待开始</span></div>
+        </div>
+        <div class="panel-body">
+          <div class="ai-banner">
+            <div><b id="parseCurrentFile">尚未选择图纸</b><div><span id="parseModeLabel">—</span></div></div>
+            <div style="min-width:180px;text-align:right"><b id="parsePct">0%</b><div class="progress-track"><i id="parseProgress" style="width:0%"></i></div></div>
+          </div>
+          <div class="pipeline" id="parsePipeline">
+            <div class="pipe-row"><div class="pipe-ic run">1</div><div class="pipe-copy"><div class="pipe-title">复用①图纸检查结果<span>矢量 / 几何 / 图纸</span><em class="run">等待</em></div><div class="pipe-desc">不再重读 CAD、不重复检测图框、不重复出图</div></div><div class="pipe-time" data-pipe-time="1">—</div></div>
+            <div class="pipe-row"><div class="pipe-ic run">2</div><div class="pipe-copy"><div class="pipe-title">识别部件与层级<span>规则 + 模型</span><em class="run">等待</em></div><div class="pipe-desc">部件号、名称、规格、材质、数量、父子关系</div></div><div class="pipe-time" data-pipe-time="2">—</div></div>
+            <div class="pipe-row"><div class="pipe-ic run">3</div><div class="pipe-copy"><div class="pipe-title">建 BOM 树与报价<span>后端计算</span><em class="run">等待</em></div><div class="pipe-desc">材料费、加工费、缺口与树快照</div></div><div class="pipe-time" data-pipe-time="3">—</div></div>
+            <div class="pipe-row"><div class="pipe-ic run">4</div><div class="pipe-copy"><div class="pipe-title">落库并生成记录<span>解析结果</span><em class="run">等待</em></div><div class="pipe-desc">解析记录写入本地库，供后续校验和 ERP 使用</div></div><div class="pipe-time" data-pipe-time="4">—</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>解析结果摘要</h3></div></div>
+        <div class="panel-body">
+          <div class="stat-grid">
+            <div class="stat"><small>明细行</small><b id="parseKpiParts">—</b><i>图纸明细行</i></div>
+            <div class="stat"><small>部件 / 装配</small><b id="parseKpiAsm">—</b><i>结构层级</i></div>
+            <div class="stat"><small>材料行</small><b id="parseKpiMat">—</b><i>含派生基材/封边</i></div>
+            <div class="stat"><small>缺单价行</small><b id="parseKpiGaps" style="color:var(--amber)">—</b><i>后端 missing_price</i></div>
+          </div>
+          <div class="notice blue" id="parseNotice" style="margin-top:14px">
+            <div class="notice-ic">i</div>
+            <div><b>解析完成后可直接进入 BOM 校验。</b><br>若缺口较多，先在 ③ 页批量补编码或补单价，再进入 ④ 页写入 ERP。</div>
+          </div>
+          <div class="gen-actions">
+            <button class="btn" id="btnReparse" type="button" title="清空该图旧解析、缓存与入库记录，再用原文件重新解析">重新解析</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="panel parse-log-panel">
+      <div class="panel-head"><div><h3>解析日志</h3><div class="sub" id="parseLogSub"></div></div><div class="right"><button class="btn tiny" id="btnParseLog" type="button">查看完整日志</button><span class="tag">只读</span></div></div>
+      <div class="panel-body" style="padding-top:0">
+        <div class="terminal parse-log-terminal" id="parseLog">等待解析任务…</div>
+      </div>
+    </section>
+  </section>
+  <section class="page step-page" id="stepPage3" data-step-page="3">
+    <!-- ★ 2026-11-30（用户口径「红色框的统计看板删掉」）：
+         缺口/ERP、材料费/人工费/期间费用/合计整条概览看板已移除；
+         BOM 明细、缺口处理按钮和订单号仍保留。 -->
+
+    <!-- ★ 2026-11-27（用户口径「BOM核对：删除重复文件栏、订单号」）：文件信息已在
+         顶部悬浮栏；不带信息的「待保存提示」条也按截图口径整块删除，
+         保存状态只在有修改时由下方编辑条提示。 -->
+
+    <!-- ★ 2026-11-27（用户口径「识别图片时会显示图片那个栏位前端删除」）：
+         AI 轮廓缩略图卡整块从第③步移除，识别结果仍由后端计算，界面不再显示这一栏。 -->
+
+    <div class="bom-toolbar">
+      <div class="tb-group" id="bomSearchGroup">
+        <div class="table-search"><span>⌕</span><input id="bomSearch" placeholder="搜索名称 / 图号 / 规格 / ERP编码" autocomplete="off"></div>
+      </div>
+      <div class="tb-group" id="bomFilterGroup">
+        <button class="filter-chip on" data-filter="all" type="button">全部</button>
+        <button class="filter-chip" data-filter="product" type="button">产品</button>
+        <button class="filter-chip" data-filter="assembly" type="button">部件</button>
+        <button class="filter-chip" data-filter="material" type="button">材料</button>
+        <button class="filter-chip" data-filter="proc" type="button">工序</button>
+      </div>
+      <div class="tb-group">
+        <button class="btn primary-ghost" id="btnGapFix" type="button">处理全部缺口</button>
+        <button class="btn" id="btnExportBom" type="button" title="导出 Excel：分层BOM + 按部件汇总 + 工序汇总 + 数据缺口">📤 导出 Excel</button>
+        <button class="btn" id="btnGapFixLog" type="button" title="补缺口审计记录：字段/单价 old→new">📋 补缺口记录</button>
+        <button class="btn" id="btnBomVersions" type="button" title="查看同一文件的历史 BOM 版本并对比差异">🕘 版本</button>
+        <button class="btn" id="btnGapErpLog" type="button" title="处理全部缺口后，查看 ERP 接口返回的完整错误日志">日志<span class="gap-erp-badge" id="gapErpLogBadge" hidden>0</span></button>
+      </div>
+      <!-- ★ 2026-11-27（用户口径「订单号不见了，放回截图红框位」）：
+           订单号是图纸级必填（订单 BOM 的批号），输入框固定在筛选条右端。
+           ★ 2026-11-29（用户口径「订单号被挤下去变形，把刷新按钮去掉」）：
+           删除刷新按钮；订单号 + 保存按钮始终留在同一行右端，不再换行。 -->
+      <div class="tb-group tb-right">
+        <label class="bom-order-inline" title="订单批号：订单 BOM 的 fordno，留空会被拦">
+          <span>订单号</span>
+          <input class="gap-input" id="bomOrderNo" placeholder="未填 · 订单 BOM 会被拦" autocomplete="off">
+        </label>
+        <button class="btn" id="btnBomOrderSave" type="button" title="保存订单号到图纸主档">保存订单号</button>
+      </div>
+    </div>
+
+    <div class="tree-headbar">
+      <!-- ★ 2026-12-03（用户口径「BOM结构确认和BOR结构确认分两个卡页」）：
+           结构确认拆两个页签：BOM = 产品→部件→材料；BOR = 父阶货品→制程/工序。
+           按钮样式复用装配示意图那组 .asm-tab，不新增一套页签皮肤。 -->
+      <div class="bom-view-tabs" id="bomViewTabs" role="tablist" aria-label="结构确认">
+        <button class="asm-tab on" type="button" role="tab" data-bom-view="bom">🌳 BOM结构确认</button>
+        <button class="asm-tab" type="button" role="tab" data-bom-view="bor">⚙ BOR结构确认</button>
+      </div>
+      <div class="tree-actions">
+        <!-- ★ 2026-12-03 晚（用户口径「那一列的按钮都放在BOR结构确认那个布局」）：
+             BOR 的收起/展开/保存放在与 BOM 同一行工具栏里，切页签只换按钮组；
+             面板里原来的统计行（父阶/制程/工序/材料）按要求删掉。 -->
+        <span class="bor-actions" id="borActions" style="display:none">
+          <!-- ★ 2026-12-05 晚（用户口径「得加到表格操作栏后面」）：加行操作并入表格右上
+               这一排（收起 / 展开 / 保存BOR / 100%），不再单独占一整行。
+               选货品 → 选工序 → 加到 BOR：制程由工序带出，已存在就只补这道工序。 -->
+          <label class="bor-op-field" title="要加制程/工序的父阶货品">
+            <span>货品</span>
+            <select class="gap-input" id="borGoodsSel"></select>
+          </label>
+          <label class="bor-op-field" title="选工序：所属加工制程自动带出">
+            <span>工序</span>
+            <select class="gap-input" id="borProcSel"></select>
+          </label>
+          <button class="btn" id="btnBorAddByProc" type="button"
+            title="按所选工序落一行：制程不存在就新建，已存在就只补这道工序">＋ 加到 BOR</button>
+          <span class="bor-actions-sep" aria-hidden="true"></span>
+          <button class="btn" id="btnBorCollapse" type="button" title="收起所有父阶与制程">▸ 收起</button>
+          <button class="btn" id="btnBorExpand" type="button" title="展开全部父阶与制程">▾ 展开</button>
+          <button class="btn primary-ghost" id="btnBorSave" type="button" title="保存到 BOR 台账（同时按 BOM 对齐；停用的制程不推 ERP）">💾 保存BOR</button>
+        </span>
+        <button class="btn" id="btnTreeCollapse" type="button">⌃ 收起</button>
+        <button class="btn" id="btnTreeFoldSel" type="button">⌄ 折叠选中</button>
+        <button class="btn" id="btnTreeResetCols" type="button">↺ 列序</button>
+        <!-- ★ 2026-12-05 晚（用户口径「100%改成全屏，这个是放大全屏，不是放大字体，理解冲突了」）：
+             原来做成了 CSS zoom（把字和格子一起放大），理解错了 —— 要的是表格全屏。
+             现在只切全屏：字号、列宽、行高一概不动，纯粹把表格铺满整个屏幕。 -->
+        <button class="btn" id="btnTreeFull" type="button" title="表格全屏 / 退出全屏（不改字号与列宽）">⛶ 全屏</button>
+        <div class="table-search tree-search" id="treeSearchBox"><span>⌕</span><input id="bomTreeSearch" placeholder="搜索部件（名称/材质/工序）" autocomplete="off"></div>
+        <button class="btn" id="btnTreeAddMat" type="button">➕ 新增材料</button>
+        <button class="btn" id="btnTreeAddAsm" type="button">➕ 新增部件</button>
+      </div>
+    </div>
+
+    <div class="panel table-card">
+      <div class="ai-drop-bar" id="bomAiDropBar" hidden>
+        <span class="ai-drop-ico">⚑</span>
+        <span class="ai-drop-text" id="bomAiDropText"></span>
+        <button class="link-btn" type="button" id="btnAiDropView">查看明细</button>
+      </div>
+      <!-- ★ 2026-11-28（用户口径「一次性保存得放在上面，不然每次都要滑动」）：
+           编辑条从表脚移到树表上方 —— 有修改就在表头上方出现，滚到第 100 行也不用
+           再滑到底部找保存按钮。表头冻结见下方 table-scroll / thead sticky。 -->
+      <div class="bom-edit-bar" id="bomEditBar">
+        <div><b id="bomEditCount">0</b> 处修改待保存；保存后会自动重算报价并写入树快照。</div>
+        <div style="display:flex;gap:7px"><button class="btn" id="btnDiscardEdits" type="button">放弃修改</button><button class="btn primary" id="btnSaveBomBottom" type="button">一次性保存</button></div>
+      </div>
+      <div class="table-scroll" id="bomTableScroll">
+        <table class="bom-table" id="bomTable">
+          <colgroup id="bomColgroup"></colgroup>
+          <thead><tr id="bomThead"></tr></thead>
+          <tbody id="bomTbody"></tbody>
+        </table>
+        <div class="empty-state" id="bomEmpty">
+          <div class="empty-icon">▦</div>
+          <b>没有可显示的 BOM 行</b>
+          <span>先在 ① 上传图纸并解析，或选择历史记录。</span>
+        </div>
+      </div>
+      <!-- ★ 2026-11-27（用户口径「点产品/部件/材料/工序的汇总不用弹窗，把树形表那块替换成汇总」）：
+           分类汇总不再是 modal，而是 table-card 内的一个平级面板；显示时隐藏 BOM 树表
+           （#bomTableScroll / 编辑条 / 表脚一起让位），关闭就原样恢复，树的状态不丢。
+           全部数字仍由后端 stats_cat 算好，前端只渲染。 -->
+      <div class="bom-stats-panel" id="bomStatsModal" hidden>
+        <div class="bst-head">
+          <div>
+            <div class="sync-kicker">BOM SUMMARY</div>
+            <h3>BOM 分类汇总<span class="bst-scope" id="bomStatsScope"></span></h3>
+          </div>
+          <!-- ★ 2026-11-27（用户口径「分类汇总按钮删除，里面的全部/部件/材料/工序按钮也删除」）：
+               面板里不再有页签组，分类由上方筛选条（全部/产品/部件/材料/工序）决定；
+               点「全部」即回树表。 -->
+        </div>
+        <div class="bst-cards" id="bomStatsCards"></div>
+        <div class="bst-table-wrap">
+          <table class="history-table bst-table">
+            <thead><tr id="bomStatsHead"></tr></thead>
+            <tbody id="bomStatsBody"></tbody>
+          </table>
+        </div>
+        <div class="bst-foot"><span class="gap-fix-hint" id="bomStatsHint">—</span></div>
+      </div>
+      <div class="table-foot" id="bomTableFoot"><span>显示 <b id="bomShown">0</b> / <b id="bomTotal">0</b> 行</span><span>后端计算：材料费 / 加工费 / 小计 / 缺口</span></div>
+      <!-- ★ 2026-12-03（BOR结构确认卡页）：父阶货品 → 制程/工序，读本地 BOR 台账
+           （business_logic/biz_bor_store.py）；与 BOM 结构同步、可人工调顺序/次数/单价。 -->
+      <div class="bor-panel" id="borPanel" hidden>
+        <!-- ★ 2026-12-05（用户口径「BOR 前端三分屏改成多维树形表格、相同内容合并显示、
+             按 Excel 格式、补加工顺序号」）：一张表三层维度 ——
+             货品（名称/规格/数量）→ 加工制程（制程/制程名/流程单价）→ 工序明细。
+             前两维按同值纵向合并（rowspan），工序行带加工顺序号。
+             合并范围与顺序号由后端 /api/erp/bor_structure 的 flat 下发，前端只做
+             「按 g/m 分组合并 + 折叠」，不自己算金额、不自己排序号。 -->
+        <!-- ★ 2026-12-05 晚（用户口径「得加到表格操作栏后面」）：加行操作栏已并入
+             表格右上那排按钮（#borActions），这里不再占一行。 -->
+        <div class="table-scroll bor-sheet-scroll" id="borSheetScroll">
+          <table class="bom-table bor-sheet" id="borSheet">
+            <colgroup>
+              <col style="width:210px"><col style="width:132px"><col style="width:62px">
+              <col style="width:108px"><col style="width:120px"><col style="width:78px">
+              <col style="width:76px"><col style="width:86px"><col style="width:132px">
+              <col style="width:60px"><col style="width:78px"><col style="width:80px">
+              <col style="width:150px"><col style="width:48px"><col style="width:70px"><col style="width:96px">
+            </colgroup>
+            <thead><tr>
+              <th>货品名称</th><th>规格描述</th><th class="num">数量</th>
+              <th>加工制程</th><th>加工制程名</th><th class="num">流程单价</th>
+              <th class="num">加工顺序号</th><th>工序号</th><th>工序名</th>
+              <th class="num">次数</th><th class="num">工序单价</th><th class="num">金额</th>
+              <th>加工说明</th><th class="bor-c-en">启用</th><th class="bor-c-st">状态</th><th class="bor-c-op">操作</th>
+            </tr></thead>
+            <tbody id="borTbody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot"><span id="borFootStats">—</span><span id="borFootWarn">—</span></div>
+      </div>
+    </div>
+
+    <div class="drawing-drawer" id="drawingDrawer">
+      <div class="drawer-grip" id="drawerGrip" title="按住左右拖动调整面板宽度，双击恢复默认"><i class="knob"></i></div>
+      <div class="drawer-head">
+        <div class="dwrap">
+          <div class="drawer-kicker">图纸</div>
+          <h3><span id="drawerFileName">—</span><span class="corner">按图框出图</span></h3>
+        </div>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-toolbar">
+          <button class="btn" id="drawerPrev" type="button">← 上一页</button>
+          <span class="drawer-idx" id="drawerIdx">1 / 1</span>
+          <button class="btn" id="drawerNext" type="button">下一页 →</button>
+          <button class="btn" id="drawerReset" type="button" title="在「整图适配」和「1:1 原始像素」之间切换">1:1 原始尺寸</button>
+        </div>
+        <div class="drawer-imgbox"><img id="drawerImg" alt="图纸大图"></div>
+      </div>
+    </div>
+
+    <aside class="side-drawer asm-drawer" id="asmDrawer" aria-label="总装示意图右侧浮窗">
+      <div class="asm-grip" id="asmGrip" title="按住左右拖动调整浮窗宽度，双击恢复默认"><i class="knob"></i></div>
+      <div class="side-head">
+        <div>
+          <div class="side-kicker">ASSEMBLY VIEW · RIGHT PANEL</div>
+          <h3>总装示意图 <span style="font-size:10px;font-weight:600;color:var(--muted)">不跳页 · 右侧浮窗</span></h3>
+          <p><span id="asmFileName">—</span> · 按当前 BOM 总装视图、交互三维与部件板</p>
+        </div>
+        <button class="side-close" id="asmClose" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="asm-tabs">
+        <button class="asm-tab on" type="button" data-asm-view="iso">轴测示意图</button>
+        <button class="asm-tab" type="button" data-asm-view="explode">爆炸示意图</button>
+        <button class="asm-tab" type="button" data-asm-view="threeview">三视图</button>
+        <button class="asm-tab" type="button" data-asm-view="interactive">交互三维</button>
+        <button class="asm-tab" type="button" data-asm-view="parts">部件板</button>
+        <button class="asm-gen" type="button" id="asmGen" title="按当前 BOM 生成/重建当前页签的三维产物">生成当前页</button>
+        <span class="asm-src">来源 /api/assembly/history</span>
+      </div>
+      <div class="asm-stage">
+        <div class="asm-3d" id="asm3d">
+          <div class="asm-3d-view" id="asm3dView">
+            <iframe id="asm3dFrame" title="交互三维 · 旧版 3D 建模预览" allowfullscreen></iframe>
+          </div>
+          <div class="asm-3d-bar">
+            <button type="button" id="asm3dReload">重新载入</button>
+            <button type="button" id="asm3dOpen">新窗口打开</button>
+          </div>
+          <div class="asm-3d-tip">旧版 3D 建模预览 · 左键旋转 / 滚轮缩放 / 右键平移</div>
+        </div>
+        <div class="asm-parts" id="asmParts"></div>
+        <img id="asmImg" alt="总装示意图" style="display:none">
+        <div class="asm-empty" id="asmEmpty">该记录暂无可用的总装示意图<br>可在当前 BOM 页重新生成</div>
+      </div>
+      <div class="asm-progress" id="asmProgress" hidden>
+        <div class="bar"><i id="asmProgressBar"></i></div>
+        <span id="asmProgressText">准备生成…</span>
+      </div>
+      <div class="asm-foot" id="asmFoot">实际产物：PNG / STEP / STL / GLB · 当前展示后端已生成图</div>
+    </aside>
+</section>
+  <section class="page step-page" id="stepPage4" data-step-page="4">
+    <div class="grid-2-1">
+      <div class="panel">
+        <div class="gen-hero">
+          <div class="gen-product">
+            <div class="gen-icon">▦</div>
+            <div><h3 id="genProductName">尚未选择产品</h3><p id="genProductMeta">—</p></div>
+            <em class="gen-write-badge" id="genStatus">未写入</em>
+          </div>
+          <div class="gen-version"><b id="genOrderNo">—</b>订单批号</div>
+        </div>
+        <div class="panel-body">
+          <div style="margin-top:12px">
+            <button class="btn" id="pushAutoBtn" type="button"
+              title="按产品资料的「类货品」标记自动选：类货品 → 订单 BOM；非类 → 标准 BOM + 标准 BOR">⚡ 一键推送（自动选通道）</button>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="orderNo">订单号（订单 BOM 使用）</label>
+            <div style="display:flex;align-items:center;gap:8px">
+              <input class="gap-input" id="orderNo" placeholder="留空则使用记录里的订单号 / 由接口判定" autocomplete="off" style="flex:1 1 auto;min-width:0">
+              <button class="btn" id="btnGenOrderSave" type="button" title="保存订单号到图纸主档">保存订单号</button>
+            </div>
+          </div>
+          <div class="notice" id="writePrereq" style="margin-top:14px">
+            <div class="notice-ic">!</div>
+            <div><b>写入前会先做 dry-run 体检。</b><br>缺少 ERP 编码或必填字段时不会写库，会在这里列出原因。</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>当前 BOM 概览</h3></div></div>
+        <div class="panel-body">
+          <div class="stat-grid">
+            <div class="stat"><small>部件</small><b id="genParts">—</b><i>部件行</i></div>
+            <div class="stat"><small>材料</small><b id="genMat">—</b><i>材料行</i></div>
+            <div class="stat"><small>工序</small><b id="genProc">—</b><i>工序数</i></div>
+            <div class="stat"><small>缺单价行</small><b id="genGaps" style="color:var(--amber)">—</b><i>后端 missing_price</i></div>
+          </div>
+          <div class="order-meta">
+            <div><span>图纸文件</span><b id="genFile">—</b></div>
+            <div><span>订单批号</span><b id="genOrderValue">—</b></div>
+            <div><span>上次写入</span><b id="genLastWrite">—</b></div>
+          </div>
+          <div class="notice blue" style="margin-top:14px">
+            <div class="notice-ic">i</div>
+            <div><b>一次确认三类写入。</b><br>标准 BOM / 订单 BOM / 标准 BOR 会依次提交，任一类失败不影响其它类已成功的写入。</div>
+          </div>
+          <div class="terminal" id="writeLog" style="max-height:180px;margin-top:14px">等待写入…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5 撤回 ================= -->
+  <section class="page step-page" id="stepPage5" data-step-page="5">
+    <div class="danger-banner">
+      <div class="danger-ic">!</div>
+      <div><b>本页不会删除 ERP 中已写入的数据。</b><br>已写入的标准 BOM / 订单 BOM / 标准 BOR，需要在数夫 ERP 中处理；本系统只删除当前图纸的解析记录与本地树快照。</div>
+    </div>
+    <div class="version-card">
+      <div class="version-top">
+        <div><div class="version-kicker">CURRENT RECORD</div><div class="version-name" id="revokeName">尚未选择记录</div></div>
+        <div class="version-badge" id="revokeBadge">待校验</div>
+      </div>
+      <div class="version-meta">
+        <div><small>部件行</small><b id="revokeParts">—</b></div>
+        <div><small>缺单价行</small><b id="revokeGaps">—</b></div>
+        <div><small>订单批号</small><b id="revokeOrder">—</b></div>
+      </div>
+    </div>
+    <div class="panel audit-card">
+      <div class="panel-head"><div><h3>本系统记录状态</h3></div></div>
+      <div class="panel-body">
+        <div class="timeline">
+          <div class="tl-row"><div class="tl-dot green">✓</div><div class="tl-body"><b>解析记录</b><span id="revokeParseState">已落库</span></div><div class="tl-time" id="revokeParseTime">—</div></div>
+          <div class="tl-row"><div class="tl-dot amber" id="revokeBomDot">!</div><div class="tl-body"><b>BOM 校验</b><span id="revokeBomState">已保存</span></div><div class="tl-time">—</div></div>
+          <div class="tl-row"><div class="tl-dot" id="revokeErpDot">→</div><div class="tl-body"><b>ERP 写入</b><span id="revokeErpState">未写入 / ERP 侧需人工撤回</span></div><div class="tl-time">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 基础数据 / 设置子页
+     ★ 2026-11-25 用户口径：基础数据不再 iframe 嵌旧页（旧页要删），改成工作台原生页，
+       表结构由后端 /api/table/meta 驱动（列头/主键/隐藏列都在后端定义）。
+       设置类子页（解析规则 / 专家技能 / 模型）也走工作台原生页，不再嵌旧页。 -->
+<div class="subpage-layer" id="subpageLayer" aria-hidden="true">
+  <div class="subpage-panel">
+    <div class="subpage-head">
+      <div>
+        <div class="subpage-kicker" id="subpageKicker">基础数据</div>
+        <h3 id="subpageTitle">基础数据</h3>
+      </div>
+      <button class="btn" id="subpageClose" type="button">关闭</button>
+    </div>
+
+    <div class="basic-panel" id="basicPanel" hidden>
+      <nav class="basic-tables" id="basicTables" aria-label="基础数据表目录"></nav>
+      <section class="basic-main">
+        <div class="basic-toolbar" id="basicToolbar">
+          <input type="text" id="basicQ" placeholder="🔍 跨列搜索（回车）" autocomplete="off">
+          <button class="btn" id="basicAdd" type="button">➕ 新增一行</button>
+          <button class="btn primary" id="basicSave" type="button">💾 保存修改</button>
+          <span class="basic-meta" id="basicMeta">—</span>
+          <label class="basic-sys"><input type="checkbox" id="basicSys"> 显示系统表</label>
+        </div>
+        <div class="basic-filterbar" id="basicFilterBar">
+          <label class="bf-file" id="basicFileWrap" title="按顶栏当前图纸过滤：只显示这张图纸 BOM 用到的行">
+            <input type="checkbox" id="basicFileOnly"> 只显示当前文件
+            <em id="basicFileHint">—</em>
+          </label>
+          <span class="bf-sep" id="basicFileSep"></span>
+          <select id="basicFieldSel" title="按哪个字段筛"></select>
+          <input type="text" id="basicFieldVal" placeholder="字段值（包含匹配，回车即筛）" autocomplete="off">
+          <button class="btn" id="basicFieldAdd" type="button">＋ 筛选</button>
+          <span class="bf-chips" id="basicFilterChips"></span>
+        </div>
+        <div class="basic-scroll" id="basicScroll">
+          <table class="basic-grid"><thead id="basicHead"></thead><tbody id="basicBody"></tbody></table>
+        </div>
+        <div class="basic-pager" id="basicPager">
+          <button class="btn" id="basicPrev" type="button">← 上一页</button>
+          <span id="basicPageInfo">1 / 1</span>
+          <button class="btn" id="basicNext" type="button">下一页 →</button>
+          <select id="basicLimit">
+            <option value="20">20 / 页</option>
+            <option value="50" selected>50 / 页</option>
+            <option value="100">100 / 页</option>
+            <option value="200">200 / 页</option>
+          </select>
+          <span class="basic-hint" id="basicHint"></span>
+        </div>
+
+        <!-- 词典：解析期生效的判定词表（可编辑项写 biz_rule_config，只读项给代码出处） -->
+        <div class="basic-view" id="glossaryView" hidden>
+          <div class="basic-toolbar">
+            <input type="text" id="glossaryQ" placeholder="🔍 搜索词表 / 词条" autocomplete="off">
+            <span class="basic-meta" id="glossaryMeta">—</span>
+          </div>
+          <div class="basic-scroll"><div class="glossary-list" id="glossaryList"></div></div>
+          <div class="basic-pager"><span class="basic-hint" id="glossaryHint"></span></div>
+        </div>
+
+        <!-- 接口 / 连接：ERP 各段地址账号 + 数据库 / 存储快照 -->
+        <div class="basic-view" id="connView" hidden>
+          <div class="basic-toolbar">
+            <button class="btn" id="connRefresh" type="button">⟳ 刷新</button>
+            <button class="btn" id="connTest" type="button">📡 测试 ERP 连接</button>
+            <span class="basic-meta" id="connMeta">—</span>
+          </div>
+          <div class="basic-scroll"><div class="conn-list" id="connList"></div></div>
+          <div class="basic-pager"><span class="basic-hint" id="connHint"></span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 解析规则：列表型规则（判定规则：分类/工序/BOM模板、层级）+ 参数型（几何 / 评分 / 尺寸链） -->
+    <div class="basic-panel" id="rulesPanel" hidden>
+      <nav class="basic-tables" id="rulesCats" aria-label="规则类别"></nav>
+      <section class="basic-main">
+        <div class="basic-toolbar">
+          <input type="text" id="rulesQ" placeholder="🔍 搜索名称 / 关键词" autocomplete="off">
+          <button class="btn" id="rulesAdd" type="button">➕ 新增规则</button>
+          <button class="btn" id="rulesReset" type="button">↺ 重置默认</button>
+          <span class="basic-meta" id="rulesMeta">—</span>
+        </div>
+        <div class="basic-scroll" id="rulesScroll"><div class="rule-scope" id="rulesScope" hidden></div><div class="rule-list" id="rulesList"></div></div>
+        <div class="basic-pager"><span class="basic-hint" id="rulesHint"></span></div>
+      </section>
+    </div>
+
+    <!-- 专家 · 技能 -->
+    <div class="basic-panel" id="skillsPanel" hidden>
+      <nav class="basic-tables" id="skillsCats" aria-label="技能分类"></nav>
+      <section class="basic-main">
+        <div class="basic-toolbar">
+          <input type="text" id="skillsQ" placeholder="🔍 搜索技能 / 专家 / 标签" autocomplete="off">
+          <select id="skillsScope">
+            <option value="all">全部用途</option>
+            <option value="parse">用于解析</option>
+            <option value="model3d">用于 3D 重建</option>
+          </select>
+          <span class="basic-meta" id="skillsMeta">—</span>
+        </div>
+        <div class="basic-scroll"><div class="skill-cards" id="skillsGrid"></div></div>
+        <div class="basic-pager"><span class="basic-hint" id="skillsHint"></span></div>
+      </section>
+    </div>
+
+    <!-- 模型配置 -->
+    <div class="basic-panel" id="cfgPanel" hidden>
+      <section class="basic-main">
+        <div class="basic-toolbar">
+          <button class="btn primary" id="cfgAdd" type="button">➕ 新增模型</button>
+          <button class="btn" id="cfgRefresh" type="button">⟳ 刷新</button>
+          <span class="basic-meta" id="cfgMeta">—</span>
+        </div>
+        <div class="basic-scroll">
+          <table class="basic-grid" id="cfgGrid">
+            <thead><tr><th>名称</th><th>模型</th><th>Base URL</th><th>密钥</th><th>默认</th><th>操作</th></tr></thead>
+            <tbody id="cfgBody"></tbody>
+          </table>
+        </div>
+        <div class="basic-pager"><span class="basic-hint" id="cfgHint"></span></div>
+      </section>
+    </div>
+
+    <!-- 知识库：DINOv2 图像向量 + FAISS Top3 图纸检索 -->
+    <div class="basic-panel" id="sourcingPanel" hidden>
+      <section class="basic-main">
+        <!-- 2026-11-27 用户口径：说明块整段删除；查询图改为工具条内 72px 缩略图，
+             去掉左列大卡（右侧平台/结果很长时左列会留大片空白、且与右列不对齐） -->
+        <div class="basic-toolbar kb-toolbar">
+          <input type="file" id="srcFile" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+          <button class="btn primary" id="srcPickBtn" type="button">⬆ 选择图片</button>
+          <button class="btn" id="srcRunBtn" type="button" disabled>🔍 开始搜同款</button>
+          <button class="btn" id="srcLoginBtn" type="button">🔑 登录</button>
+          <span class="src-thumb" id="srcThumb" hidden><img id="srcQueryImg" alt="待搜图片"></span>
+          <span class="basic-meta" id="srcMeta"></span>
+          <span class="src-stat" id="srcStat">读取平台状态…</span>
+        </div>
+        <div class="kb-drop" id="srcDrop">拖拽部件图 / 实物图到这里 · PNG / JPG / WEBP / BMP，单张 ≤ 12MB</div>
+        <!-- 2026-11-27 用户口径：四个平台原先是四行勾选卡，太占竖向空间 → 压成一行 chips -->
+        <div class="src-picks-row">
+          <span class="src-picks-label">平台</span>
+          <div class="src-picks" id="srcPlatforms"></div>
+          <span class="src-result-hint" id="srcResultHint"></span>
+        </div>
+        <div class="src-kb-strip" id="srcKbStrip" hidden>
+          <div class="src-kb-head"><b>知识库相似</b><span id="srcKbHint"></span></div>
+          <div class="src-kb-cards" id="srcKbCards"></div>
+        </div>
+        <div id="srcResults"></div>
+      </section>
+    </div>
+    <div class="basic-panel" id="kbPanel" hidden>
+      <section class="basic-main">
+        <div class="kb-top">
+          <div class="kb-intro">
+            <div class="kb-kicker">VECTOR SEARCH · DINOv2 + FAISS</div>
+            <h4>图纸图片知识库</h4>
+            <p>历史上传图纸的预览图 + 手工上传图片，统一用 DINOv2 ViT-S/14 提特征，FAISS 按余弦相似度返回最相近的 3 张。</p>
+          </div>
+          <div class="kb-stat" id="kbStat">读取索引状态…</div>
+        </div>
+        <div class="basic-toolbar kb-toolbar">
+          <label class="kb-type-field" for="kbCategory">类型
+            <input type="text" id="kbCategory" list="kbCategoryOptions"
+                   placeholder="选择或输入，例如 沙发类" autocomplete="off">
+            <datalist id="kbCategoryOptions"></datalist>
+          </label>
+          <input type="file" id="kbFile" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+          <button class="btn primary" id="kbSearchBtn" type="button">🔍 上传图片检索</button>
+          <button class="btn" id="kbAddBtn" type="button">⬆ 上传加入知识库</button>
+          <button class="btn" id="kbRebuildBtn" type="button">⟳ 重建历史索引</button>
+          <span class="basic-meta" id="kbMeta">—</span>
+        </div>
+        <div class="kb-drop" id="kbDrop">拖拽图片到这里，或点上方按钮上传 · 支持 PNG / JPG / WEBP / BMP，单张 ≤ 20MB</div>
+        <div id="kbQueryWrap" hidden>
+          <div class="kb-query-layout">
+            <div class="kb-query-card">
+              <img id="kbQueryImg" alt="查询图片">
+              <div class="kb-query-name" id="kbQueryName">—</div>
+              <div class="kb-query-type" id="kbQueryType"></div>
+            </div>
+            <div class="kb-results">
+              <div class="kb-section-head"><b>相似度最高的 3 张</b><span id="kbResultHint"></span></div>
+              <div class="kb-grid" id="kbResults"></div>
+            </div>
+          </div>
+        </div>
+        <div class="kb-section-head kb-gallery-head">
+          <b>历史图纸图库</b>
+          <span id="kbGalleryMeta">—</span>
+          <input type="text" id="kbGalleryQ" placeholder="🔍 搜索图纸名 / 文件名 / 类型" autocomplete="off">
+        </div>
+        <div class="kb-grid kb-gallery" id="kbGallery"></div>
+        <div class="basic-pager">
+          <button class="btn" id="kbPrev" type="button">← 上一页</button>
+          <span id="kbPageInfo">1 / 1</span>
+          <button class="btn" id="kbNext" type="button">下一页 →</button>
+        </div>
+        <div class="basic-hint" id="kbHint"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 规则编辑 -->
+<div class="modal-mask" id="ruleModal">
+  <div class="modal settings-modal">
+    <div class="sync-head">
+      <div><div class="sync-kicker">RULE EDIT</div><h3 id="ruleModalTitle">编辑规则</h3></div>
+      <button class="modal-close" id="ruleCancel" type="button">×</button>
+    </div>
+    <div class="settings-form" id="ruleForm"></div>
+    <div class="settings-foot">
+      <button class="btn primary" id="ruleSave" type="button">💾 保存</button>
+      <span class="basic-hint" id="ruleFormHint"></span>
+    </div>
+  </div>
+</div>
+
+<!-- 规则弹窗里选 ERP 编号：只查本地主数据，不调 ERP 接口 -->
+<div class="modal-mask" id="erpCodeModal">
+  <div class="modal mat-pick-modal erp-code-modal">
+    <div class="upload-head">
+      <div>
+        <div class="sync-kicker">ERP CODE PICKER</div>
+        <h3>选择 ERP 编号</h3>
+        <p id="erpCodeSub">从本地同步的产品/部件/材料主数据里选，规则保存后解析只认本地编号。</p>
+      </div>
+      <button class="upload-close" id="erpCodeClose" type="button">×</button>
+    </div>
+    <div class="part-pick-filter" id="erpCodeFilter">
+      <span class="part-pick-filter-label">类型</span>
+      <button class="filter-chip on" type="button" data-erp-gt="0">全部</button>
+      <button class="filter-chip" type="button" data-erp-gt="1">产品</button>
+      <button class="filter-chip" type="button" data-erp-gt="2">材料</button>
+      <button class="filter-chip" type="button" data-erp-gt="3">部件</button>
+    </div>
+    <div class="mat-pick-search-wrap">
+      <input class="mat-pick-search" id="erpCodeSearch" placeholder="搜索 ERP 编号 / 名称 / 规格 / 物料键" autocomplete="off">
+      <span class="mat-pick-count" id="erpCodeCount">—</span>
+    </div>
+    <div class="mat-pick-list" id="erpCodeList"><div class="mat-pick-empty">输入关键词搜索本地 ERP 主数据</div></div>
+    <div class="mat-pick-search-wrap" id="erpCodeManualWrap">
+      <input class="mat-pick-search" id="erpCodeManual" placeholder="本地主数据还没同步到？可直接填完整 ERP 编号" autocomplete="off">
+      <button class="btn" id="erpCodeManualUse" type="button">用这个编号</button>
+    </div>
+    <div class="modal-actions">
+      <span class="gap-fix-hint" id="erpCodeHint">选中后只回填规则里的 ERP 编号；解析不会请求 ERP</span>
+      <button class="btn" id="erpCodeCancel" type="button">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 舆情管理 › 平台登录：一个「登录」按钮统管，窗口只开一次（账号密码在弹出窗口里填） -->
+<div class="modal-mask" id="srcLoginModal">
+  <div class="modal settings-modal src-login-modal">
+    <div class="sync-head">
+      <div><div class="sync-kicker">PLATFORM LOGIN</div><h3>平台登录</h3></div>
+      <button class="modal-close" id="srcLoginClose" type="button">×</button>
+    </div>
+    <p class="sync-hint">点「打开登录窗口」，在弹出的浏览器里扫码或填账号密码；登录态保存在本机，一次即可长期复用。</p>
+    <div class="src-login-list" id="srcLoginList"></div>
+    <div class="settings-foot">
+      <span class="basic-hint" id="srcLoginHint">登录完成后关掉弹出的窗口即可</span>
+      <button class="btn" id="srcLoginDone" type="button">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- 基础数据 › 新增货品资料（弹窗 + 推 ERP：产品 FGData_Inter / 部件 PtData_Inter） -->
+<div class="modal-mask" id="goodsModal">
+  <div class="modal settings-modal goods-modal">
+    <div class="sync-head">
+      <div><div class="sync-kicker">ERP GOODS</div><h3 id="goodsModalTitle">新增货品资料</h3></div>
+      <button class="modal-close" id="goodsCancel" type="button">×</button>
+    </div>
+    <p class="sync-hint" id="goodsModalHint">—</p>
+    <div class="settings-form" id="goodsForm"></div>
+    <pre class="goods-pre" id="goodsPre" hidden></pre>
+    <div class="settings-foot">
+      <button class="btn" id="goodsPreview" type="button">🔍 预览请求</button>
+      <button class="btn primary" id="goodsSubmit" type="button">⬆ 立即推 ERP</button>
+      <span class="basic-hint" id="goodsFormHint"></span>
+    </div>
+  </div>
+</div>
+
+<!-- 技能详情 -->
+<div class="modal-mask" id="skillModal">
+  <div class="modal settings-modal wide skill-modal">
+    <div class="sync-head">
+      <div><div class="sync-kicker">SKILL</div><h3 id="skillModalTitle">技能</h3></div>
+      <button class="modal-close" id="skillCancel" type="button">×</button>
+    </div>
+    <div class="settings-form" id="skillBody"></div>
+  </div>
+</div>
+
+<!-- 模型新增 / 编辑 -->
+<div class="modal-mask" id="modelModal">
+  <div class="modal settings-modal">
+    <div class="sync-head">
+      <div><div class="sync-kicker">VLM MODEL</div><h3 id="modelModalTitle">新增模型</h3></div>
+      <button class="modal-close" id="modelCancel" type="button">×</button>
+    </div>
+    <div class="settings-form" id="modelForm"></div>
+    <div class="settings-foot">
+      <button class="btn primary" id="modelSave" type="button">💾 保存</button>
+      <span class="basic-hint" id="modelFormHint"></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ERP 主数据同步 -->
+<div class="modal-mask" id="syncModal">
+  <div class="modal sync-modal">
+    <div class="sync-head">
+      <div>
+        <div class="sync-kicker">ERP MASTER DATA</div>
+        <h3>📥 拉取 ERP 主数据</h3>
+      </div>
+      <button class="modal-close" id="syncClose" type="button">×</button>
+    </div>
+    <p class="sync-hint">按 <b>单位 → 分类 → 颜色 → 产品 → 部件资料 → 部件分类库 → 工序 → 物料 → 模板</b> 的顺序拉取；点某一类的「拉取」只拉这一类，不会触发全量。</p>
+    <div class="sync-auto" id="syncAuto">正在读取后台自动拉取状态…</div>
+    <div class="sync-actions">
+      <button class="btn primary" id="syncAll" type="button">📥 拉取全部</button>
+      <span class="sync-msg" id="syncMsg">尚未拉取</span>
+    </div>
+    <div class="sync-rows" id="syncRows"></div>
+  </div>
+</div>
+
+<!-- 后台拉取运行日志 -->
+<div class="modal-mask" id="runLogModal">
+  <div class="modal run-log-modal">
+    <div class="run-log-head">
+      <div>
+        <div class="sync-kicker">RUN LOG</div>
+        <h3>🧾 运行日志</h3>
+        <p>数据拉取失败原因 / 每一步明细</p>
+      </div>
+      <div class="run-log-acts">
+        <button class="btn" id="runLogRefresh" type="button">⟳ 刷新</button>
+        <button class="btn" id="runLogSync" type="button">📥 打开拉取ERP</button>
+        <button class="btn" id="runLogClear" type="button">清空日志</button>
+        <button class="btn" id="runLogClose" type="button">关闭</button>
+      </div>
+    </div>
+    <div class="run-log-summary" id="runLogSummary"><span>加载中…</span></div>
+    <div class="run-log-body" id="runLogBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 2026-11-28：上传入口已上移为 ① 页内常驻面板（见 stepPage1 的 #uploadModal），
+     不再使用遮罩弹窗；旧 modal 结构已移除，避免同 id 两份 DOM。 -->
+
+<!-- 历史弹窗 -->
+<div class="modal-mask" id="historyModal">
+  <div class="modal history-modal">
+    <div class="upload-head">
+      <div><h3>选择解析历史</h3><p>读取后端已解析记录；流程状态按 ①图纸体检 → ⑤撤回BOM 对齐，选中后设为当前图纸</p></div>
+      <button class="upload-close" id="historyClose" type="button">×</button>
+    </div>
+    <div class="history-table-wrap">
+      <table class="history-table">
+        <colgroup>
+          <col style="width:190px"><col style="width:82px"><col style="width:128px"><col style="width:72px"><col style="width:126px">
+          <col style="width:82px"><col style="width:82px"><col style="width:104px"><col style="width:82px"><col style="width:82px"><col style="width:82px">
+        </colgroup>
+        <thead><tr><th>图纸文件</th><th>解析状态</th><th>创建时间</th><th>解析人</th><th>流程状态</th><th class="num">材料费</th><th class="num">人工费</th><th class="num">综合损耗材料费</th><th class="num">销售费用</th><th class="num">管理费用</th><th class="num">财务费用</th><th class="num">合计</th></tr></thead>
+        <tbody id="historyTbody"></tbody>
+      </table>
+    </div>
+    <div class="modal-actions">
+      <span class="hint" id="historyCount" style="margin-right:auto">共 0 条</span>
+      <button class="btn danger" id="historyDelete" type="button" disabled>删除选中</button>
+      <button class="btn" id="historyPurge" type="button" title="删除 7 天前的旧解析记录">清理旧记录</button>
+      <button class="btn" id="historyCancel" type="button">取消</button>
+      <button class="btn primary" id="historyConfirm" type="button" disabled>打开选中记录</button>
+    </div>
+  </div>
+</div>
+
+<!-- 缺口修正：按物料逐行补齐（一个物料一行，行内填完它自己的所有缺口，最后一次保存） -->
+<div class="modal-mask" id="gapFixModal">
+  <div class="modal gap-fix-modal">
+    <div class="upload-head">
+      <div><h3>处理全部缺口</h3><p>一个物料一行：ERP 编码空号/主档查不到会标出来，可新增建档或选历史号；其余字段一次填完，确认后只保存一次。</p></div>
+      <button class="upload-close" id="gapFixClose" type="button">×</button>
+    </div>
+    <div class="gap-fix-summary" id="gapFixSummary">读取中…</div>
+    <div class="gap-fix-body">
+      <section class="gap-fix-section">
+        <div class="gap-fix-head">
+          <h4>按行分类 · 字段按基础 / 采购 / 生产分区</h4>
+          <div class="gap-fix-head-right">
+            <div class="gfix-mode" id="gapFixMode" role="group" aria-label="字段显示范围">
+              <button type="button" data-gap-mode="gap" class="active" aria-pressed="true">只看缺口</button>
+              <button type="button" data-gap-mode="all" aria-pressed="false">全部字段</button>
+            </div>
+            <span id="gapFixCount">—</span>
+            <button class="btn" id="gapFixLogBtn" type="button" title="查看这张图纸的补缺口审计记录">📋 补缺口记录</button>
+          </div>
+        </div>
+        <div class="gap-fix-table-wrap">
+          <table class="history-table gap-fix-table">
+            <thead><tr><th style="width:16%">物料 / 名称</th><th style="width:9%">图号</th><th style="width:7%">类型</th><th style="width:20%">当前值</th><th>填写 / 修改（缺项标红）</th></tr></thead>
+            <tbody id="gapFixBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div class="modal-actions">
+      <span class="gap-fix-hint" id="gapFixHint">—</span>
+      <button class="btn" id="gapFixCancel" type="button">取消</button>
+      <button class="btn primary" id="gapFixConfirm" type="button">一次性保存全部</button>
+    </div>
+  </div>
+</div>
+
+<!-- ★ 2026-11-27：分类汇总已从弹窗改为 BOM 表区域内的内联面板（见上面 #bomStatsModal），
+     这里不再保留 modal-mask 版本，避免同 id 两份 DOM。 -->
+
+
+<!-- 工序查看 / 加工序（点击工序列或「＋工序」打开） -->
+<div class="modal-mask" id="procModal">
+  <div class="modal proc-modal">
+    <div class="upload-head">
+      <div>
+        <div class="sync-kicker">PROCESS ROUTING</div>
+        <h3 id="procTitle">制程</h3>
+        <p id="procSub">—</p>
+      </div>
+      <button class="upload-close" id="procClose" type="button">×</button>
+    </div>
+    <div class="proc-body">
+      <div class="proc-bar">
+        <span>BOM 只能加<b>投料制程</b>（子件在这里投入）；加工制程与工序请到 <b>BOR</b> 里加</span>
+      </div>
+      <div class="proc-feed">
+        <label for="procFeed">投料制程</label>
+        <select id="procFeed"></select>
+      </div>
+      <div class="proc-tip">保存后：本行 BOM 显示这道投料制程；BOR 台账同时补一条同名加工制程。加工价按「工序次数 × 价目表单价」算，BOM 加工费与 BOR 合计同一张价目表。</div>
+    </div>
+    <div class="modal-actions">
+      <span class="gap-fix-hint" id="procHint">—</span>
+      <button class="btn" id="procCancel" type="button">取消</button>
+      <button class="btn primary" id="procSave" type="button">保存制程</button>
+    </div>
+  </div>
+</div>
+
+<!-- 物料库搜索选择（BOM 材质列 / 缺口弹窗共用） -->
+<div class="modal-mask" id="matPickModal">
+  <div class="modal mat-pick-modal">
+    <div class="upload-head">
+      <div>
+        <div class="sync-kicker">MATERIAL LIBRARY</div>
+        <h3>选择物料</h3>
+        <p id="matPickSub">从物料库搜索并选择；只改这一行的 material，不替图纸补尺寸。</p>
+      </div>
+      <button class="upload-close" id="matPickClose" type="button">×</button>
+    </div>
+    <div class="mat-pick-search-wrap">
+      <input class="mat-pick-search" id="matPickSearch" placeholder="搜索物料名称 / 物料编码 / 规格关键词" autocomplete="off">
+      <span class="mat-pick-count" id="matPickCount">—</span>
+    </div>
+    <div class="mat-pick-list" id="matPickList"><div class="mat-pick-empty">正在加载物料库…</div></div>
+    <div class="mat-pick-pager" id="matPickPager"></div>
+    <div class="modal-actions">
+      <span class="gap-fix-hint" id="matPickHint">选中后只回填当前行，仍需点「一次性保存」落库</span>
+      <button class="btn" id="matPickCancel" type="button">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- ★ 2026-11-27（用户口径「缺口一次性保存得支持补材料的新增接口」）：
+     物料库没有的物料，在缺口面板里直接新增到本地物料主档，回填到当前行，
+     再由「一次性保存全部」统一落库 / 取 ERP 编号。 -->
+<div class="modal-mask" id="matCreateModal">
+  <div class="modal mat-create-modal">
+    <div class="upload-head">
+      <div>
+        <div class="sync-kicker">NEW MATERIAL</div>
+        <h3>新增物料</h3>
+        <p>分类必选；先写入本地物料主档（material_master），ERP 编号由底部「一次性保存全部」按分类批量取号并回填。</p>
+      </div>
+      <button class="upload-close" id="matCreateClose" type="button">×</button>
+    </div>
+    <div class="mat-create-body">
+      <label class="mc-full">物料名称 *<input class="gap-input" id="matCreateName" placeholder="如 PVC灰褐橡（646_12）封边条0.45*20" autocomplete="off"></label>
+      <label>分类（ERP） *<select class="gap-input" id="matCreateSort" aria-label="物料分类"></select></label>
+      <label>规格<input class="gap-input" id="matCreateSpec" placeholder="如 0.45*20*200" autocomplete="off"></label>
+      <label>材质 / 品牌<input class="gap-input" id="matCreateBrand" placeholder="如 百隆Blum / 东泰DTC / 板材" autocomplete="off"></label>
+      <label>标准厚度（mm）<input class="gap-input" id="matCreateThickness" placeholder="如 18" inputmode="decimal" autocomplete="off"></label>
+      <label>饰面 / 花色<input class="gap-input" id="matCreateFinish" placeholder="如 M11暖白 / 胡桃木纹" autocomplete="off"></label>
+      <label>密度（g/cm³）<input class="gap-input" id="matCreateDensity" placeholder="可留空" inputmode="decimal" autocomplete="off"></label>
+      <label>采购单位<select class="gap-input" id="matCreatePurchaseUnit" aria-label="采购单位"></select></label>
+      <label>用量单位<select class="gap-input" id="matCreateUnit" aria-label="用量单位"></select></label>
+      <label>单价（元 / 采购单位）<input class="gap-input" id="matCreatePrice" placeholder="可留空" inputmode="decimal" autocomplete="off"></label>
+      <label>计价基准<input class="gap-input" id="matCreatePriceBasis" placeholder="如 张 / ㎡ / m / 个" autocomplete="off"></label>
+      <label>供应商<input class="gap-input" id="matCreateSupplier" placeholder="可留空" autocomplete="off"></label>
+      <label>标准长（mm）<input class="gap-input" id="matCreateLength" placeholder="可留空" inputmode="decimal" autocomplete="off"></label>
+      <label>标准宽（mm）<input class="gap-input" id="matCreateWidth" placeholder="可留空" inputmode="decimal" autocomplete="off"></label>
+      <label>标准高（mm）<input class="gap-input" id="matCreateHeight" placeholder="可留空" inputmode="decimal" autocomplete="off"></label>
+      <label class="mc-full">ERP 编码<input class="gap-input" id="matCreateCode" placeholder="可留空；点「一次性保存全部」时批量取号并回填" autocomplete="off"></label>
+      <div class="hint mc-full" id="matCreateHint">分类必选；ERP 编码留空即可，底部「一次性保存全部」会按分类批量取号并回填物料库。</div>
+    </div>
+    <div class="modal-actions">
+      <span class="gap-fix-hint" id="matCreateMsg">—</span>
+      <button class="btn" id="matCreateCancel" type="button">取消</button>
+      <button class="btn primary" id="matCreateSave" type="button">保存物料</button>
+    </div>
+  </div>
+</div>
+
+<!-- 新增部件（2026-11-28）：新增的是部件，分类必选；ERP 编号统一在「一次性保存全部」批量取号 -->
+<div class="modal-mask" id="partCreateModal">
+  <div class="modal mat-create-modal">
+    <div class="upload-head">
+      <div>
+        <div class="sync-kicker">NEW PART</div>
+        <h3>新增部件</h3>
+        <p>先落一条本地部件行；分类用于 ERP 取号，ERP 编码在「一次性保存全部」时批量新增并回填。</p>
+      </div>
+      <button class="upload-close" id="partCreateClose" type="button">×</button>
+    </div>
+    <div class="mat-create-body">
+      <label class="mc-full">部件名称 *<input class="gap-input" id="partCreateName" placeholder="如 床板橫管 / 左前立管" autocomplete="off"></label>
+      <label>分类（ERP） *<select class="gap-input" id="partCreateSort" aria-label="部件分类"></select></label>
+      <label>图号<input class="gap-input" id="partCreateDrawingNo" placeholder="可留空" autocomplete="off"></label>
+      <label>规格<input class="gap-input" id="partCreateSpec" placeholder="如 Ø5/8&quot;x0.7" autocomplete="off"></label>
+      <label>净长（mm）<input class="gap-input" id="partCreateNetL" placeholder="可留空" inputmode="decimal" autocomplete="off"></label>
+      <label>净宽（mm）<input class="gap-input" id="partCreateNetW" placeholder="可留空" inputmode="decimal" autocomplete="off"></label>
+      <label>净高（mm）<input class="gap-input" id="partCreateNetH" placeholder="可留空" inputmode="decimal" autocomplete="off"></label>
+      <label>数量<input class="gap-input" id="partCreateQty" value="1" inputmode="decimal" autocomplete="off"></label>
+      <label>制作类型<select class="gap-input" id="partCreateMakeType">
+        <option value="自制">自制</option>
+        <option value="外购">外购</option>
+      </select></label>
+      <label class="mc-full">备注<input class="gap-input" id="partCreateNote" placeholder="补充说明" autocomplete="off"></label>
+      <div class="hint mc-full" id="partCreateHint">分类必选；保存后点「一次性保存全部」，后端按分类批量取号并回填 ERP 编码。</div>
+    </div>
+    <div class="modal-actions">
+      <span class="gap-fix-hint" id="partCreateMsg">—</span>
+      <button class="btn" id="partCreateCancel" type="button">取消</button>
+      <button class="btn primary" id="partCreateSave" type="button">保存部件</button>
+    </div>
+  </div>
+</div>
+
+<!-- 部件库搜索选择（BOM 名称列「选部件」） -->
+<div class="modal-mask" id="partPickModal">
+  <div class="modal mat-pick-modal">
+    <div class="upload-head">
+      <div>
+        <div class="sync-kicker" id="partPickKicker">PART LIBRARY</div>
+        <h3 id="partPickTitle">选择部件</h3>
+        <p id="partPickSub">标准部件回填名称/ERP编码/规格；部件分类库只回填当前行的分类码（写入本行 ERP 编码），不改名称、不影响其他部件（保存生效）。</p>
+      </div>
+      <button class="upload-close" id="partPickClose" type="button">×</button>
+    </div>
+    <div class="mat-pick-search-wrap">
+      <input class="mat-pick-search" id="partPickSearch" placeholder="搜索部件名称 / 部件编码 / 规格关键词" autocomplete="off">
+      <span class="mat-pick-count" id="partPickCount">—</span>
+    </div>
+    <div class="part-pick-filter" id="partPickFilter" role="group" aria-label="部件来源筛选">
+      <span class="part-pick-filter-label">部件来源</span>
+      <button class="filter-chip on" type="button" data-part-source="std">标准部件（带编号）</button>
+      <button class="filter-chip" type="button" data-part-source="cat">分类库（带ERP号）</button>
+    </div>
+    <div class="mat-pick-list" id="partPickList"><div class="mat-pick-empty">正在加载部件资料库…</div></div>
+    <div class="mat-pick-pager" id="partPickPager"></div>
+    <div class="modal-actions">
+      <span class="gap-fix-hint" id="partPickHint">选中后回填当前行，仍需点「一次性保存」落库</span>
+      <button class="btn" id="partPickCancel" type="button">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 补缺口审计记录 -->
+<div class="modal-mask" id="gapFixLogModal">
+  <div class="modal gap-fix-log-modal">
+    <div class="gap-log-head">
+      <div>
+        <div class="sync-kicker">GAP FILL AUDIT</div>
+        <h3>📋 补缺口记录</h3>
+        <p id="gapFixLogSub">谁、什么时候、哪一行、哪个字段从什么改成什么</p>
+      </div>
+      <div class="gap-log-acts">
+        <button class="btn" id="gapFixLogRefresh" type="button">⟳ 刷新</button>
+        <button class="btn" id="gapFixLogClose" type="button">关闭</button>
+      </div>
+    </div>
+    <div class="gap-log-body" id="gapFixLogBody"><div class="gap-log-empty">读取中…</div></div>
+  </div>
+</div>
+
+<!-- 处理全部缺口后的 ERP 接口日志（toast 会消失，这里保留完整错误） -->
+<div class="modal-mask" id="gapErpLogModal">
+  <div class="modal gap-fix-log-modal">
+    <div class="gap-log-head">
+      <div>
+        <div class="sync-kicker">GAP ERP LOG</div>
+        <h3>日志 · 处理全部缺口</h3>
+        <p id="gapErpLogSub">ERP 接口返回的错误、跳过行和失败明细</p>
+      </div>
+      <div class="gap-log-acts">
+        <button class="btn" id="gapErpLogClear" type="button">清空本图纸日志</button>
+        <button class="btn" id="gapErpLogClose" type="button">关闭</button>
+      </div>
+    </div>
+    <div class="gap-log-body" id="gapErpLogBody"><div class="gap-log-empty">正在读取日志…</div></div>
+  </div>
+</div>
+
+<!-- BOM 版本管理 / 版本差异（2026-11-24） -->
+<div class="modal-mask" id="bomVersionsModal">
+  <div class="modal bom-version-modal">
+    <div class="bv-head">
+      <div>
+        <h3>🕘 BOM 版本</h3>
+        <p id="bvSub">同一文件每次保存自动留一版；内容没变不重复建版。</p>
+      </div>
+      <button class="upload-close" id="bvClose" type="button">×</button>
+    </div>
+    <div class="bv-toolbar">
+      <span class="bv-label">对比</span>
+      <select id="bvA" class="gap-input bv-select"></select>
+      <span class="bv-arrow">→</span>
+      <select id="bvB" class="gap-input bv-select"></select>
+      <button class="btn primary" id="bvCompare" type="button">对比差异</button>
+      <button class="btn" id="bvRefresh" type="button">↻ 刷新</button>
+      <span class="bv-current" id="bvCurrent"></span>
+    </div>
+    <div class="bv-grid">
+      <aside class="bv-list" id="bvList"></aside>
+      <section class="bv-result" id="bvResult">
+        <div class="bv-empty">读取中…</div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- AI 推断行被隐藏的明细（2026-11-25：剔除不能静默） -->
+<div class="modal-mask" id="aiDropModal">
+  <div class="modal ai-drop-modal">
+    <div class="upload-head">
+      <div>
+        <h3>⚑ 已隐藏的 AI 推断行</h3>
+        <p id="aiDropSub">图面没有该件的文字/编号/数量，按口径不进 BOM；库内仍保留，可复核。</p>
+      </div>
+      <button class="upload-close" id="aiDropClose" type="button">×</button>
+    </div>
+    <div class="ai-drop-list" id="aiDropList"></div>
+    <div class="modal-actions">
+      <button class="btn" id="aiDropOk" type="button">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- 解析日志查看 -->
+<div class="modal-mask" id="parseLogModal">
+  <div class="modal parse-log-modal">
+    <div class="upload-head">
+      <div><h3>解析日志</h3><p id="parseLogMeta">当前解析任务的完整日志</p></div>
+      <button class="upload-close" id="parseLogClose" type="button">×</button>
+    </div>
+    <pre class="parse-log-view" id="parseLogView"></pre>
+    <div class="modal-actions">
+      <button class="btn" id="parseLogCopy" type="button">复制日志</button>
+      <button class="btn primary" id="parseLogClose2" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 通用确认 -->
+<div class="modal-mask" id="confirmModal">
+  <div class="modal">
+    <h3 id="confirmTitle">确认</h3>
+    <p id="confirmBody"></p>
+    <div class="modal-actions">
+      <button class="btn" id="confirmCancel" type="button">取消</button>
+      <button class="btn primary" id="confirmOk" type="button">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay"><div class="loading-box"><span class="spin"></span><b id="loadingText">处理中…</b></div></div>
+
+<!-- 用户登录（免密选择用户名，2026-11-25） -->
+<div class="modal-mask" id="userModal">
+  <div class="modal">
+    <h3>用户登录</h3>
+    <p>免密登录：选择用户名即可。登录后「解析人 / 操作人」都用这个身份记录。</p>
+    <div class="batch-field">
+      <label for="userSelect">用户</label>
+      <select id="userSelect" class="batch-select"></select>
+    </div>
+    <p class="hint" id="userHint" style="font-size:12px;color:var(--muted);margin:6px 0 0"></p>
+    <div class="modal-actions" style="justify-content:space-between;align-items:center">
+      <button class="btn" id="userSync" type="button">拉取 ERP 用户</button>
+      <div>
+        <button class="btn" id="userCancel" type="button">取消</button>
+        <button class="btn primary" id="userLogin" type="button">登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ★ 2026-12-05 晚（用户口径「100%改成全屏，这个是放大全屏，不是放大字体」）：
+     全屏时表格铺满整个视口、会盖住工具栏，退出按钮必须自己浮在最上层，
+     不能依赖被盖住的任何布局。Esc 同效。 -->
+<button class="btn wb-full-exit" id="btnBomFullExit" type="button" hidden>⛶ 退出全屏<span>Esc</span></button>
+
+<script src="/workbench.js?v=20261206code1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

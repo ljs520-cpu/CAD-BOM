@@ -1,0 +1,11 @@
+{
+  "_说明": "运行级配置模板（复制为项目根 config_overlay.json 后按实际改）。VLM 接入的是 OpenAI 兼容接口（私有 MaaS / 百炼 qwen 系列均可）。api_key 请用环境变量注入，不要写进文件；下方 api_key_env 填环境变量名即可。",
+
+  "vlm": {
+    "base_url": "http://<VLM_SERVER>:5056/v1",
+    "model": "qwen38-27b-fp8",
+    "api_key": "",
+    "api_key_env": "CAD_BOM_VLM_KEY",
+    "enable_thinking": false
+  }
+}

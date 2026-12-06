@@ -1,0 +1,27 @@
+{# ================================================================
+   全局基础模板 —— 引入 HTMX + Alpine + tables.css
+   所有新页面 extend 这个
+   ================================================================ #}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}数夫 CAD 识别系统{% endblock %}</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=20261125">
+<link rel="stylesheet" href="/static/tables.css">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+{% block body %}{% endblock %}
+
+<!-- 通用表格组件 macro（扁平 + 树形都在这里） -->
+{% import 'macros/table.html' as table %}
+{% block content %}{% endblock %}
+
+<!-- HTMX + Alpine (CDN 或本地) -->
+<script src="https://unpkg.com/htmx.org@2.0.3/dist/htmx.min.js" defer></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "_说明": "复制本文件为 config/sourcing_platforms.json 即可启用/新增平台，不需要改代码。键名会作为平台 key（与 .cache/sourcing_profiles/<key> 目录、登录态、结果卡对应）。已有 key（taobao/jd/1688/amazon）会被同名字段覆盖，方便改入口页 URL。",
+  "platforms": {
+    "pdd": {
+      "label": "拼多多",
+      "home": "https://mobile.yangkeduo.com/",
+      "search": "https://mobile.yangkeduo.com/search_result.html",
+      "login": "https://mobile.yangkeduo.com/login.html",
+      "note": "拼多多：登录后走图搜入口；触发验证会如实回报 stage",
+      "hosts": ["yangkeduo.com", "pinduoduo.com"],
+      "img_hosts": ["pddpic.com", "yangkeduo.com"]
+    },
+    "douyin": {
+      "label": "抖音商城",
+      "home": "https://www.douyin.com/",
+      "search": "https://www.douyin.com/search/",
+      "login": "https://www.douyin.com/",
+      "note": "抖音：图搜入口随版本变动，失败会如实回报",
+      "hosts": ["douyin.com", "iesdouyin.com"],
+      "img_hosts": ["douyinpic.com", "byteimg.com"]
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{# ================================================================
+   ★ 2026-11-05 全局表格宏（重写版）
+   
+   修复前版本的问题：
+   · 用 <div x-show> 包裹 <tr> —— HTML 里 tbody 只能含 tr，div 会被踢出 DOM
+   · 递归宏里 depth 传参没有正确串联
+   
+   修复方案（经验踩坑来的）：
+   · 后端先把树 flatten 成带 depth + parent_id 的扁平列表
+   · Jinja2 渲染所有 <tr> 在同一个 <tbody> 里
+   · Alpine.js 的 x-show 放在 <tr> 自身，用 :style="{display: ...}" 或 x-show 控制
+   
+   两套宏：flat_paged(HTMX 分页) 和 tree(Alpine.js 展开)
+   ================================================================ #}
+
+
+{# ---------- 扁平表（HTMX 分页） ---------- #}
+{% macro flat_paged(id, columns, pager, hx_endpoint, hx_target=None) %}
+{% set hx_tgt = hx_target or '#' + id %}
+<div id="{{ id }}" class="ntbl-wrap" hx-target="{{ hx_tgt }}" hx-swap="outerHTML swap:100ms">
+  <table class="ntbl">
+    <colgroup>
+      {% for col in columns %}
+      <col data-col="{{ col.key }}" {% if col.width %}style="width:{{ col.width }}"{% endif %}>
+      {% endfor %}
+    </colgroup>
+    <thead>
+      <tr>
+        {% for col in columns %}
+        <th data-col="{{ col.key }}" style="text-align:{{ col.align }};{% if col.width %}width:{{ col.width }}{% endif %}">
+          {{ col.title }}
+        </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% if pager.items %}
+        {% for row in pager.items %}
+        <tr>
+          {% for col in columns %}
+          <td style="text-align:{{ col.align }}">
+            {% set val = row.get(col.key, '') %}
+            {% if col.render %}{{ col.render(val, row) | safe }}{% else %}{{ val if val is not none else '' }}{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="{{ columns|length }}" class="ntbl-empty">暂无数据</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  {% if pager.pages > 1 %}
+  <div class="ntbl-pager">
+    <a class="pg-btn {% if not pager.has_prev %}disabled{% endif %}"
+       hx-get="{{ hx_endpoint }}?page={{ pager.page - 1 }}&size={{ pager.size }}"
+       hx-push-url="true"
+       {% if not pager.has_prev %}aria-disabled="true"{% endif %}>‹ 上一页</a>
+    {% for p in pager.page_range() %}
+      {% if p is none %}
+        <span class="pg-btn disabled">…</span>
+      {% else %}
+        <a class="pg-btn {% if p == pager.page %}active{% endif %}"
+           hx-get="{{ hx_endpoint }}?page={{ p }}&size={{ pager.size }}"
+           hx-push-url="true">{{ p }}</a>
+      {% endif %}
+    {% endfor %}
+    <a class="pg-btn {% if not pager.has_next %}disabled{% endif %}"
+       hx-get="{{ hx_endpoint }}?page={{ pager.page + 1 }}&size={{ pager.size }}"
+       hx-push-url="true"
+       {% if not pager.has_next %}aria-disabled="true"{% endif %}>下一页 ›</a>
+    <span class="pg-info">共 {{ pager.total }} 条 · {{ pager.pages }} 页</span>
+  </div>
+  {% endif %}
+</div>
+{% endmacro %}
+
+
+{# ---------- 树形表（Alpine.js 展开/折叠，不分页） ---------- #}
+{#
+  用法：后端先 build_tree() → flatten_tree() 得到 flat_list，每个元素含：
+    depth, parent_id, is_group, has_children, 以及原始数据字段
+  所有 tr 在同一个 tbody 里，靠 Alpine.js 的 x-show 控制显隐
+#}
+{% macro tree_flat(id, columns, flat_list) %}
+{% set root_id = '__ROOT__' %}
+
+{# 构建一份嵌套的 visible 规则，传进 Alpine #}
+<div id="{{ id }}" class="ntbl-wrap"
+     x-data="{
+       expanded: {},
+       toggle(id) { this.expanded[id] = !this.expanded[id] },
+       isNodeVisible(row) {
+         // 从 root 向上追溯 parent_path，每一级 parent 都必须 expanded=true
+         let pid = row.parent_id;
+         while (pid !== null && pid !== undefined && pid !== '{{ root_id }}') {
+           if (!this.expanded[pid]) return false;
+           // 找到这条 parent_id 对应的行继续往上
+           const parent = this.rows.find(r => r._uid === pid);
+           if (!parent) break;
+           pid = parent.parent_id;
+         }
+         return true;
+       },
+       rows: {{ flat_list | tojson }}
+     }">
+  <table class="ntbl ntbl-tree">
+    <colgroup>
+      {% for col in columns %}
+      <col data-col="{{ col.key }}" {% if col.width %}style="width:{{ col.width }}"{% endif %}>
+      {% endfor %}
+    </colgroup>
+    <thead>
+      <tr>
+        {% for col in columns %}
+        <th data-col="{{ col.key }}" style="text-align:{{ col.align }};{% if col.width %}width:{{ col.width }}{% endif %}">
+          {{ col.title }}
+        </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% if flat_list %}
+        {% for row in flat_list %}
+        {% set uid = row._uid or (row.part_no or row.seq or loop.index) %}
+        {% set depth = row.depth or 0 %}
+        {% set has_ch = row.has_children or false %}
+        {% set nt = row.node_type or '' %}
+        <tr x-show="isNodeVisible(rows[{{ loop.index0 }}])"
+            class="{% if row.is_group or nt in ('assembly','product','project') %}is-group{% elif nt == 'process' %}is-process{% else %}is-part{% endif %}">
+          {% for col in columns %}
+          <td style="text-align:{{ col.align }};{% if col.key == columns[0].key %}padding-left:{{ 10 + depth * 22 }}px{% endif %}">
+            {% if col.key == columns[0].key %}
+              {% if has_ch %}
+                <span class="t-toggle"
+                      :class="{ 'is-open': expanded['{{ uid }}'] }"
+                      @click.stop="toggle('{{ uid }}')">▶</span>
+              {% else %}
+                <span class="t-indent"></span>
+              {% endif %}
+              {{ row.get(col.key, '') if col.key in row else row.get(col.key, '') }}
+            {% else %}
+              {% set val = row.get(col.key, '') %}
+              {% if col.render %}{{ col.render(val, row) | safe }}{% else %}{{ val if val is not none else '' }}{% endif %}
+            {% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="{{ columns|length }}" class="ntbl-empty">暂无数据</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}

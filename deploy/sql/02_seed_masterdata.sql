@@ -1,0 +1,46 @@
+-- ===========================================================================
+-- CAD->BOM 家具算价系统 · 主数据种子说明
+-- ===========================================================================
+-- 主数据（物料 / 单位换算 / 工艺路线 / 别名 / 密度表 …）**不写成 .sql 文件**，
+-- 原因：种子内容由 common/db_seed.py 内的 SEED_* / REF_* 常量维护，
+--       与代码里的取数逻辑（backend/engine_bom.py）必须同源。
+--       手抄成 .sql 会造成「文件里的物料码」和「代码认的物料码」两套口径。
+--
+-- ★ 正确做法：直接跑种子脚本（幂等 upsert，可重复执行）
+--
+--   .venv\Scripts\python.exe -m common.db_seed
+--
+-- 它做三件事：
+--   1) 建表：按 schema_sql('mssql') 建 9 张主数据表（已存在则跳过，不动结构）
+--   2) 迁移：老库补列（std_hours / brand / std_thickness / finish / supplier /
+--            price_basis / process_category）、routing 三列加宽到 (256)、
+--            cad_parse_result.parts_json 拆行迁入 cad_parse_parts
+--   3) 灌数：物料 / 换算 / 工艺路线 / 单位别名 / 密度 幂等 upsert
+--
+-- ⚠ 顺序要求：
+--    ① 先跑 deploy/sql/01_create_tables.sql（建全部 25 张表）
+--    ② 再跑 common.db_seed（补种子 + 迁移）
+--    反过来也能跑通（db_seed 自己会建它管的 9 张表），但那样 cad_parse_parts /
+--    drawing_master 的列定义会走 db_seed 的版本，与生产库存在类型漂移
+--    （VARCHAR vs NVARCHAR、drawing_master 缺 revision 列）。
+--    所以推荐 ①→② 的顺序。
+--
+-- ---------------------------------------------------------------------------
+-- 灌数后的期望值（部署自检 F 组会核对这些）
+-- ---------------------------------------------------------------------------
+--   material_master    >= 200 行   物料主数据（物料码/名称/密度/价格/单位）
+--   unit_conversion    >= 50  行   采购单位 ↔ 用量单位换算系数
+--   routing_master     >= 10  行   工艺路线（按 make_type 区分）
+--   routing_detail     >= 50  行   路线工序明细（工序名/单价/工时）
+--   material_density   >= 20  行   材质密度表
+--   unit_alias         >= 10  行   单位别名（㎡/m2/平方…）
+--
+-- Seed row counts depend on the selected database and application version.
+-- 紧固件关键词 / 材质别名 / 工序别名不再建表（2026-10-21）：前两者由物料库承载，
+-- 后者由 routing_detail 标准工序名承载，内置映射见 common/db_seed.py 的 REF_* 常量。
+--
+-- 若行数为 0 → 说明种子没灌进去，检查：
+--   · 连接的是不是目标库（config_app.json 的 db.database）
+--   · SQL 账号有没有 INSERT 权限
+--   · 脚本输出里的 [连接] / [建表] / [迁移] / [灌数] 各段日志
+-- ===========================================================================

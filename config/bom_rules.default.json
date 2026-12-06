@@ -1,0 +1,3108 @@
+{
+  "erp_code_rules": [],
+  "craft_rules": [
+    {
+      "id": "pt_door_leaf",
+      "name": "门扇",
+      "enabled": true,
+      "scopes": [
+        "part_type"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "门扇",
+          "单开门",
+          "双开门",
+          "推拉门"
+        ]
+      },
+      "priority_by_scope": {
+        "part_type": 10
+      },
+      "part_type": "门扇",
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "开料",
+          "封边",
+          "排钻"
+        ],
+        "process_codes": {
+          "排钻": {
+            "mr_code": "BLN21",
+            "proc_code": "BLN1153"
+          },
+          "开料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          },
+          "封边": {
+            "mr_code": "BLN19",
+            "proc_code": "BLN1127"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "开料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "封边",
+            "processes": [
+              {
+                "name": "封边",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "孔位",
+            "processes": [
+              {
+                "name": "排钻",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "",
+      "industry": "门窗",
+      "match_by_scope": {
+        "part_type": {
+          "field": "name",
+          "keywords": [
+            "门扇",
+            "单开门",
+            "双开门",
+            "推拉门"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 10,
+      "goods_type": 3,
+      "category_code": "TY01"
+    },
+    {
+      "id": "pt_taoxian",
+      "name": "套线",
+      "enabled": true,
+      "scopes": [
+        "part_type"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "套线",
+          "门套线"
+        ]
+      },
+      "priority_by_scope": {
+        "part_type": 10
+      },
+      "part_type": "套线",
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "开料",
+          "封边"
+        ],
+        "process_codes": {
+          "开料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          },
+          "封边": {
+            "mr_code": "BLN19",
+            "proc_code": "BLN1127"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "开料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "封边",
+            "processes": [
+              {
+                "name": "封边",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "",
+      "industry": "门窗",
+      "match_by_scope": {
+        "part_type": {
+          "field": "name",
+          "keywords": [
+            "套线",
+            "门套线"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 10,
+      "goods_type": 3,
+      "category_code": "TY01"
+    },
+    {
+      "id": "pt_taoban",
+      "name": "套板",
+      "enabled": true,
+      "scopes": [
+        "part_type"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "套板",
+          "门套板",
+          "门套"
+        ]
+      },
+      "priority_by_scope": {
+        "part_type": 10
+      },
+      "part_type": "套板",
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "开料",
+          "封边",
+          "排钻"
+        ],
+        "process_codes": {
+          "排钻": {
+            "mr_code": "BLN21",
+            "proc_code": "BLN1153"
+          },
+          "开料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          },
+          "封边": {
+            "mr_code": "BLN19",
+            "proc_code": "BLN1127"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "开料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "封边",
+            "processes": [
+              {
+                "name": "封边",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "孔位",
+            "processes": [
+              {
+                "name": "排钻",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "",
+      "industry": "门窗",
+      "match_by_scope": {
+        "part_type": {
+          "field": "name",
+          "keywords": [
+            "套板",
+            "门套板",
+            "门套"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 10,
+      "goods_type": 3,
+      "category_code": "TY01"
+    },
+    {
+      "id": "pt_menkuang",
+      "name": "门框",
+      "enabled": true,
+      "scopes": [
+        "part_type"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "门框"
+        ]
+      },
+      "priority_by_scope": {
+        "part_type": 10
+      },
+      "part_type": "门框",
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "开料",
+          "封边",
+          "排钻"
+        ],
+        "process_codes": {
+          "排钻": {
+            "mr_code": "BLN21",
+            "proc_code": "BLN1153"
+          },
+          "开料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          },
+          "封边": {
+            "mr_code": "BLN19",
+            "proc_code": "BLN1127"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "开料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "封边",
+            "processes": [
+              {
+                "name": "封边",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "孔位",
+            "processes": [
+              {
+                "name": "排钻",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "",
+      "industry": "门窗",
+      "match_by_scope": {
+        "part_type": {
+          "field": "name",
+          "keywords": [
+            "门框"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 10,
+      "goods_type": 3,
+      "category_code": "TY01"
+    },
+    {
+      "id": "pt_kuangjia",
+      "name": "框架",
+      "enabled": true,
+      "scopes": [
+        "part_type"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "承重框架",
+          "山墙框架",
+          "屋面框架",
+          "框架组件",
+          "边框",
+          "框架"
+        ]
+      },
+      "priority_by_scope": {
+        "part_type": 50
+      },
+      "part_type": "框架",
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "下料",
+          "焊接",
+          "打磨"
+        ],
+        "process_codes": {
+          "下料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "下料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "组装",
+            "processes": [
+              {
+                "name": "焊接",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "打磨",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "",
+      "industry": "钢结构",
+      "match_by_scope": {
+        "part_type": {
+          "field": "name",
+          "keywords": [
+            "承重框架",
+            "山墙框架",
+            "屋面框架",
+            "框架组件",
+            "边框",
+            "框架"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 50,
+      "goods_type": 3,
+      "category_code": "TY01"
+    },
+    {
+      "id": "wood_solid",
+      "name": "实木（原木）",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "material",
+        "keywords": [
+          "实木",
+          "原木",
+          "橡木",
+          "胡桃木",
+          "樱桃木",
+          "白蜡木",
+          "榉木",
+          "松木"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 8
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "下料",
+          "刨光",
+          "开榫",
+          "打磨",
+          "涂装"
+        ],
+        "process_codes": {
+          "下料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "下料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "刨光",
+                "times": 1
+              },
+              {
+                "name": "开榫",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "打磨",
+                "times": 1
+              },
+              {
+                "name": "涂装",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "实木类：按体积计，工序含下料+刨光+开榫+打磨+涂装（无封边）；实木类：下料→刨光→开榫→打磨→涂装（无封边）",
+      "industry": "实木家具",
+      "match_by_scope": {
+        "process": {
+          "field": "material",
+          "keywords": [
+            "实木",
+            "原木",
+            "橡木",
+            "胡桃木",
+            "樱桃木",
+            "白蜡木",
+            "榉木",
+            "松木"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 8
+    },
+    {
+      "id": "wood_panel",
+      "name": "板式家具板材",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "刨花板",
+          "中纤板",
+          "密度板",
+          "多层板",
+          "颗粒板",
+          "爱格板",
+          "饰面板",
+          "三聚氰胺",
+          "耐磨板",
+          "生态板",
+          "板材",
+          "PET板",
+          "吸塑板"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 10
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "开料",
+          "封边",
+          "排钻"
+        ],
+        "process_codes": {
+          "排钻": {
+            "mr_code": "BLN21",
+            "proc_code": "BLN1153"
+          },
+          "开料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          },
+          "封边": {
+            "mr_code": "BLN19",
+            "proc_code": "BLN1127"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "开料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "封边",
+            "processes": [
+              {
+                "name": "封边",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "孔位",
+            "processes": [
+              {
+                "name": "排钻",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "板式家具板材：刨花板/中纤板，按面积计，工序含开料+封边+排钻；板式家具：开料→封边→排钻（不含实木）",
+      "industry": "板式家具",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material_or_spec",
+          "keywords": [
+            "刨花板",
+            "中纤板",
+            "密度板",
+            "多层板",
+            "颗粒板",
+            "爱格板",
+            "饰面板",
+            "三聚氰胺",
+            "耐磨板",
+            "生态板",
+            "板材",
+            "PET板",
+            "吸塑板"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 10,
+      "goods_type": 3,
+      "category_code": "001"
+    },
+    {
+      "id": "sheet_metal",
+      "name": "钣金板件（五金）",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "面板",
+          "底板",
+          "挡板",
+          "隔板",
+          "侧板",
+          "门板",
+          "顶板",
+          "盖板",
+          "垫片",
+          "钢板",
+          "冷板",
+          "薄板",
+          "厚板",
+          "铁板",
+          "铝板"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 90
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "激光切割",
+          "折弯",
+          "去毛刺"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "激光切割",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "折弯",
+                "times": 1
+              },
+              {
+                "name": "去毛刺",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "钣金板件（归五金）：钢板/铝板，按面积计，工序含激光切割+折弯+去毛刺；钣金板件：激光切割→折弯→去毛刺（按位置/按材质命名都能匹配）",
+      "industry": "五金/钣金",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material",
+          "keywords": [
+            "面板",
+            "底板",
+            "挡板",
+            "隔板",
+            "侧板",
+            "门板",
+            "盖板",
+            "垫片",
+            "钢板",
+            "冷板",
+            "薄板",
+            "厚板",
+            "铁板",
+            "铝板"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 10
+    },
+    {
+      "id": "stone",
+      "name": "石材（大理石/岩板）",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "material",
+        "keywords": [
+          "大理石",
+          "岩板",
+          "花岗岩",
+          "石英石",
+          "石材"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 32
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "开料",
+          "磨边",
+          "抛光"
+        ],
+        "process_codes": {
+          "开料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "开料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "磨边",
+                "times": 1
+              },
+              {
+                "name": "抛光",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "石材类：大理石/岩板/石英石，按面积计，工序含开料+磨边+抛光；石材类：大理石/岩板/石英石，工序：开料→磨边→抛光",
+      "industry": "石材",
+      "match_by_scope": {
+        "process": {
+          "field": "material",
+          "keywords": [
+            "大理石",
+            "岩板",
+            "花岗岩",
+            "石英石",
+            "石材"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 25
+    },
+    {
+      "id": "tube",
+      "name": "管材（圆管/方管）",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "圆管",
+          "方管",
+          "矩形管",
+          "扁管",
+          "异型管",
+          "钢管",
+          "铁管",
+          "焊管",
+          "镀锌管"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 50
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "切管"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "切管",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "机加工制程",
+        "times": {},
+        "route_categories": [
+          "机加工制程"
+        ]
+      },
+      "purchase": false,
+      "description": "管材类：圆管/方管/矩形管，按长度计，工序含切管（直管；钢管无去毛刺，只有板件才有）；管材类：切管（直管，不含折弯；钢管无去毛刺，只有板件才有）",
+      "industry": "钢结构/钣金",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material",
+          "keywords": [
+            "圆管",
+            "方管",
+            "扁管",
+            "异型管",
+            "钢管",
+            "铁管",
+            "焊管",
+            "镀锌管"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 20
+    },
+    {
+      "id": "profile",
+      "name": "型材（角钢/槽钢/铝型材）",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "角钢",
+          "槽钢",
+          "工字钢",
+          "方钢",
+          "扁钢",
+          "铝型材"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 70
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "锯切",
+          "钻孔"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "锯切",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "孔位",
+            "processes": [
+              {
+                "name": "钻孔",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "型材类：角钢/槽钢/铝型材，按长度计，工序含锯切+钻孔（型材无去毛刺，只有板件才有）；型材类：锯切→钻孔（型材无去毛刺，只有板件才有）",
+      "industry": "钢结构/门窗",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material",
+          "keywords": [
+            "角钢",
+            "槽钢",
+            "工字钢",
+            "方钢",
+            "扁钢",
+            "铝型材",
+            "铝合金"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 30,
+      "goods_type": 3,
+      "category_code": "012"
+    },
+    {
+      "id": "round_bar",
+      "name": "棒料（圆钢/圆棒）",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "圆钢",
+          "圆棒",
+          "棒料",
+          "拉杆",
+          "销轴",
+          "丝杆"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 40
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "下料",
+          "车削",
+          "去毛刺"
+        ],
+        "process_codes": {
+          "下料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "下料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "车削",
+                "times": 1
+              },
+              {
+                "name": "去毛刺",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "棒料类：圆钢/圆棒，按长度计，工序含下料+车削+去毛刺；圆棒/轴类：下料→车削→去毛刺",
+      "industry": "机加",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material",
+          "keywords": [
+            "圆钢",
+            "圆棒",
+            "拉杆",
+            "销轴",
+            "丝杆"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 40
+    },
+    {
+      "id": "glass",
+      "name": "玻璃/亚克力",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "玻璃",
+          "亚克力",
+          "有机玻璃",
+          "树脂软镜",
+          "镜片",
+          "水银镜",
+          "银镜",
+          "穿衣镜"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 30
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "开介",
+          "磨边"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "开介",
+                "times": 1
+              },
+              {
+                "name": "磨边",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "机加工制程",
+        "times": {},
+        "route_categories": [
+          "机加工制程"
+        ]
+      },
+      "purchase": false,
+      "description": "玻璃类：按面积计，工序含开介+磨边；玻璃类：开介→磨边",
+      "industry": "门窗/玻璃",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material_or_spec",
+          "keywords": [
+            "玻璃",
+            "亚克力",
+            "有机玻璃",
+            "树脂软镜",
+            "镜片",
+            "水银镜",
+            "银镜",
+            "穿衣镜"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 30,
+      "goods_type": 3,
+      "category_code": "004"
+    },
+    {
+      "id": "outdoor_wood",
+      "name": "户外防腐木/塑木",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "material",
+        "keywords": [
+          "防腐木",
+          "塑木",
+          "木塑",
+          "碳化木"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 39
+      },
+      "part_type": null,
+      "process": {
+        "standard_processes": [
+          "下料",
+          "打磨",
+          "涂装"
+        ],
+        "process_codes": {
+          "下料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "下料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "打磨",
+                "times": 1
+              },
+              {
+                "name": "涂装",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "户外防腐木/塑木：按体积计，工序含下料+打磨+涂装（防水防晒）；户外防腐木/塑木：下料→打磨→涂装（防水防晒）",
+      "industry": "户外家具",
+      "match_by_scope": {
+        "process": {
+          "field": "material",
+          "keywords": [
+            "防腐木",
+            "塑木",
+            "木塑",
+            "碳化木"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 22
+    },
+    {
+      "id": "purchased",
+      "name": "外购件（五金/配件/标准件）",
+      "enabled": true,
+      "scopes": [
+        "part_type"
+      ],
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "螺丝",
+          "螺母",
+          "螺栓",
+          "合页",
+          "铰链",
+          "拉手",
+          "滑轮",
+          "执手",
+          "锁",
+          "小弹簧",
+          "拉簧",
+          "弹簧扣",
+          "导轨",
+          "滑道",
+          "气撑",
+          "液压杆",
+          "脚轮",
+          "脚垫",
+          "吸盘",
+          "水龙头",
+          "花洒",
+          "陶瓷洁具",
+          "台盆",
+          "马桶",
+          "光源",
+          "灯泡",
+          "LED灯",
+          "驱动器",
+          "镇流器",
+          "灯罩",
+          "胶水",
+          "钉子",
+          "自攻螺丝",
+          "三合一",
+          "偏心件",
+          "预埋件",
+          "其他五金",
+          "五金配件",
+          "装饰五金",
+          "洞洞板五金",
+          "挂钩五金",
+          "收纳五金",
+          "卫浴收纳",
+          "厨房收纳",
+          "水盆",
+          "龙头",
+          "锁具",
+          "米箱",
+          "厨电",
+          "不锈钢",
+          "移门五金",
+          "连接五金"
+        ]
+      },
+      "priority_by_scope": {},
+      "part_type": null,
+      "process": {
+        "process_codes": {},
+        "routes": [],
+        "feed_route": "",
+        "standard_processes": [],
+        "times": {},
+        "route_categories": []
+      },
+      "purchase": false,
+      "description": "外购件：五金/配件/标准件/卫浴洁具/灯具电器，直接采购，不派生材料行，无加工工序",
+      "industry": "通用",
+      "match_by_scope": {},
+      "bom_template_code": "tymb",
+      "priority": 90,
+      "goods_type": 3,
+      "category_code": "020"
+    },
+    {
+      "enabled": true,
+      "material": null,
+      "purchase": false,
+      "industry": "通用",
+      "bom_template_code": "tymb",
+      "priority": 900,
+      "id": "all_part_type",
+      "name": "全部部件 *（默认通用部件）",
+      "scopes": [
+        "type"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "*"
+        ]
+      },
+      "match_by_scope": {
+        "type": {
+          "field": "name",
+          "keywords": [
+            "*"
+          ]
+        }
+      },
+      "priority_by_scope": {
+        "type": 900
+      },
+      "part_type": "部件",
+      "process": {
+        "standard_processes": [],
+        "process_codes": {},
+        "routes": [],
+        "feed_route": "",
+        "times": {},
+        "route_categories": []
+      },
+      "description": "所有部件未命中具体类型规则时，统一落通用部件 TY01；* 只对部件生效，不改材料/产品。",
+      "goods_type": 3,
+      "category_code": "TY01"
+    },
+    {
+      "enabled": true,
+      "material": null,
+      "purchase": false,
+      "industry": "通用",
+      "bom_template_code": "tymb",
+      "priority": 900,
+      "id": "all_product_type",
+      "name": "全部产品 *（默认包装）",
+      "scopes": [
+        "type"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "*"
+        ]
+      },
+      "match_by_scope": {
+        "type": {
+          "field": "name",
+          "keywords": [
+            "*"
+          ]
+        }
+      },
+      "priority_by_scope": {
+        "type": 900
+      },
+      "part_type": "产品",
+      "process": {
+        "standard_processes": [
+          "包装"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "包装制程",
+            "processes": [
+              {
+                "name": "包装",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "包装制程",
+        "times": {},
+        "route_categories": [
+          "包装制程"
+        ]
+      },
+      "description": "所有产品未命中具体类型规则时，统一落通用类别 CP001，默认工序包装；* 只对产品生效。",
+      "goods_type": 1,
+      "category_code": "CP001"
+    },
+    {
+      "id": "mattress_process",
+      "name": "床垫工序",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material",
+        "keywords": [
+          "床垫",
+          "床网",
+          "床芯",
+          "椰棕垫",
+          "乳胶垫",
+          "记忆棉",
+          "慢回弹"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 15
+      },
+      "part_type": null,
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "串簧",
+          "压棉",
+          "绗缝",
+          "围边"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "串簧",
+                "times": 1
+              },
+              {
+                "name": "压棉",
+                "times": 1
+              },
+              {
+                "name": "绗缝",
+                "times": 1
+              },
+              {
+                "name": "围边",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "机加工制程",
+        "times": {},
+        "route_categories": [
+          "机加工制程"
+        ]
+      },
+      "purchase": false,
+      "description": "床垫类：串簧→压棉→绗缝→围边（顺序正确）",
+      "industry": "床垫",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material",
+          "keywords": [
+            "床垫",
+            "床网",
+            "床芯",
+            "椰棕垫",
+            "乳胶垫",
+            "记忆棉",
+            "慢回弹"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 15
+    },
+    {
+      "id": "wood_frame_process",
+      "name": "木架框工序",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "木架",
+          "座框",
+          "背框",
+          "扶手框",
+          "钉架"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 25
+      },
+      "part_type": null,
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "下料",
+          "排钻",
+          "钉架",
+          "打磨"
+        ],
+        "process_codes": {
+          "下料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          },
+          "排钻": {
+            "mr_code": "BLN21",
+            "proc_code": "BLN1153"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "下料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "孔位",
+            "processes": [
+              {
+                "name": "排钻",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "钉架",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "打磨",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "木架框类：下料→排钻→钉架→打磨",
+      "industry": "沙发/软体",
+      "match_by_scope": {
+        "process": {
+          "field": "name",
+          "keywords": [
+            "木架",
+            "座框",
+            "背框",
+            "扶手框",
+            "钉架"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 25
+    },
+    {
+      "id": "tube_bend_process",
+      "name": "管材弯管工序",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "弯管",
+          "曲管",
+          "弧形管",
+          "弯架"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 45
+      },
+      "part_type": null,
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "切管",
+          "弯管"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "切管",
+                "times": 1
+              },
+              {
+                "name": "弯管",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "机加工制程",
+        "times": {},
+        "route_categories": [
+          "机加工制程"
+        ]
+      },
+      "purchase": false,
+      "description": "弯管类：切管→弯管（钢管无去毛刺，只有板件才有）",
+      "industry": "钣金/钢结构",
+      "match_by_scope": {
+        "process": {
+          "field": "name",
+          "keywords": [
+            "弯管",
+            "曲管",
+            "弧形管",
+            "弯架"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 45
+    },
+    {
+      "id": "weld_frame_process",
+      "name": "焊接框架工序",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "焊接架",
+          "钢架",
+          "金属架",
+          "钢框",
+          "龙骨",
+          "托架"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 60
+      },
+      "part_type": null,
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "下料",
+          "焊接",
+          "打磨"
+        ],
+        "process_codes": {
+          "下料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "下料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "组装",
+            "processes": [
+              {
+                "name": "焊接",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "打磨",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "焊接框架类：下料→焊接→打磨（关键词收紧，避免误匹配木架/门框）",
+      "industry": "钣金/钢结构",
+      "match_by_scope": {
+        "process": {
+          "field": "name",
+          "keywords": [
+            "焊接架",
+            "钢架",
+            "金属架",
+            "钢框",
+            "龙骨",
+            "托架"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 60
+    },
+    {
+      "id": "doorwin_profile_process",
+      "name": "铝型材门窗工序",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material",
+        "keywords": [
+          "窗框",
+          "扇梃",
+          "中挺",
+          "压线",
+          "纱扇",
+          "门框",
+          "门扇"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 35
+      },
+      "part_type": null,
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "锯切",
+          "铣榫",
+          "钻孔"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "锯切",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "铣榫",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "孔位",
+            "processes": [
+              {
+                "name": "钻孔",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "门窗铝型材类：锯切→铣榫→钻孔",
+      "industry": "门窗",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material",
+          "keywords": [
+            "窗框",
+            "扇梃",
+            "中挺",
+            "压线",
+            "纱扇",
+            "门框",
+            "门扇"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 35
+    },
+    {
+      "id": "functional_chair_process",
+      "name": "功能椅工序",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "椅架",
+          "座架",
+          "背架",
+          "扶手架",
+          "五星脚"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 38
+      },
+      "part_type": null,
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "下料",
+          "焊接",
+          "打磨"
+        ],
+        "process_codes": {
+          "下料": {
+            "mr_code": "BLN20",
+            "proc_code": "BLN1150"
+          }
+        },
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "下料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "组装",
+            "processes": [
+              {
+                "name": "焊接",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "打磨",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "功能椅架类：金属椅架，下料→焊接→打磨",
+      "industry": "办公椅/功能椅",
+      "match_by_scope": {
+        "process": {
+          "field": "name",
+          "keywords": [
+            "椅架",
+            "座架",
+            "背架",
+            "扶手架",
+            "五星脚"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 38
+    },
+    {
+      "id": "default_process",
+      "name": "默认工序：部件组装（*）",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "*"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 999
+      },
+      "part_type": null,
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "组装"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "组装",
+            "processes": [
+              {
+                "name": "组装",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "组装",
+        "times": {},
+        "route_categories": [
+          "组装"
+        ]
+      },
+      "purchase": false,
+      "description": "所有部件未命中具体工序规则时默认组装；产品走「全部产品 * → 包装」，材料行不套用。",
+      "industry": "通用",
+      "match_by_scope": {
+        "process": {
+          "field": "name",
+          "keywords": [
+            "*"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 999,
+      "goods_type": 3
+    },
+    {
+      "id": "soft_furniture_process",
+      "name": "软体沙发工序",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "name_or_material",
+        "keywords": [
+          "沙发",
+          "座棉",
+          "背棉",
+          "扶手棉",
+          "腰枕",
+          "抱枕",
+          "扪皮",
+          "塞棉"
+        ]
+      },
+      "priority_by_scope": {
+        "process": 20
+      },
+      "part_type": null,
+      "material": null,
+      "process": {
+        "standard_processes": [
+          "裁剪",
+          "粘棉",
+          "缝纫",
+          "包覆"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "机加工制程",
+            "processes": [
+              {
+                "name": "裁剪",
+                "times": 1
+              },
+              {
+                "name": "粘棉",
+                "times": 1
+              },
+              {
+                "name": "缝纫",
+                "times": 1
+              },
+              {
+                "name": "包覆",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "机加工制程",
+        "times": {},
+        "route_categories": [
+          "机加工制程"
+        ]
+      },
+      "purchase": false,
+      "description": "软体沙发类：裁剪→粘棉→缝纫→包覆",
+      "industry": "沙发/软体",
+      "group": "soft_furniture",
+      "match_by_scope": {
+        "process": {
+          "field": "name_or_material",
+          "keywords": [
+            "沙发",
+            "座棉",
+            "背棉",
+            "扶手棉",
+            "腰枕",
+            "抱枕",
+            "扪皮",
+            "塞棉"
+          ]
+        }
+      },
+      "bom_template_code": "tymb",
+      "priority": 20
+    },
+    {
+      "id": "pt_waigou",
+      "name": "外购件",
+      "enabled": true,
+      "scopes": [
+        "part_type"
+      ],
+      "match": {
+        "field": "name",
+        "keywords": [
+          "外购件",
+          "标准件"
+        ]
+      },
+      "priority_by_scope": {
+        "part_type": 90
+      },
+      "part_type": "外购件",
+      "material": null,
+      "process": {
+        "standard_processes": [],
+        "routes": [],
+        "feed_route": "",
+        "times": {},
+        "route_categories": [],
+        "process_codes": {}
+      },
+      "purchase": true,
+      "description": "",
+      "industry": "通用",
+      "match_by_scope": {
+        "part_type": {
+          "field": "name",
+          "keywords": [
+            "外购件",
+            "标准件"
+          ]
+        }
+      },
+      "priority": 90
+    },
+    {
+      "id": "mat_cat_proc_0112",
+      "name": "材料分类 0112 B类拉手（自制加工类）（默认工序）",
+      "enabled": true,
+      "scopes": [
+        "process"
+      ],
+      "match": {
+        "field": "category_code_or_name",
+        "keywords": [
+          "B类拉手",
+          "自制拉手",
+          "组装拉手"
+        ]
+      },
+      "match_by_scope": {
+        "process": {
+          "field": "category_code_or_name",
+          "keywords": [
+            "B类拉手",
+            "自制拉手",
+            "组装拉手"
+          ]
+        }
+      },
+      "priority": 300,
+      "priority_by_scope": {
+        "process": 300
+      },
+      "part_type": "B类拉手（自制加工类）",
+      "goods_type": 3,
+      "category_code": "0112",
+      "process": {
+        "standard_processes": [
+          "开料",
+          "打磨",
+          "组装"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "开料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "打磨",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "组装",
+            "processes": [
+              {
+                "name": "组装",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      },
+      "purchase": false,
+      "description": "材料分类判定：行上 sort_code 精确等于 0112，或名称/材质命中「B类拉手、自制拉手、组装拉手」等关键词时，套用该分类默认工序。",
+      "bom_template_code": "tymb"
+    }
+  ],
+  "skill_match_rules": [
+    {
+      "id": "sm_sofa",
+      "name": "沙发 → 沙发专家",
+      "enabled": true,
+      "priority": 10,
+      "match_by": "filename",
+      "keywords": [
+        "沙发",
+        "贵妃",
+        "卡座",
+        "沙发凳"
+      ],
+      "expert_ids": [
+        "exp_sofa"
+      ],
+      "is_default": false,
+      "description": "文件名出现沙发/贵妃/卡座时选沙发专家；自动补齐软体、板式、五金专家。"
+    },
+    {
+      "id": "sm_mattress",
+      "name": "床垫 → 床垫专家",
+      "enabled": true,
+      "priority": 11,
+      "match_by": "filename",
+      "keywords": [
+        "床垫",
+        "床网",
+        "弹簧床"
+      ],
+      "expert_ids": [
+        "exp_mattress"
+      ],
+      "is_default": false,
+      "description": "文件名出现床垫/床网/弹簧床时选床垫专家；自动补软体专家。"
+    },
+    {
+      "id": "sm_glass",
+      "name": "玻璃镜面 → 玻璃专家",
+      "enabled": true,
+      "priority": 12,
+      "match_by": "filename",
+      "keywords": [
+        "玻璃",
+        "镜面",
+        "镜子",
+        "夹胶",
+        "钢化"
+      ],
+      "expert_ids": [
+        "exp_glass"
+      ],
+      "is_default": false,
+      "description": "文件名出现玻璃/镜面/夹胶/钢化时选玻璃镜面专家；自动补五金专家。"
+    },
+    {
+      "id": "sm_stone",
+      "name": "岩板石材 → 石材专家",
+      "enabled": true,
+      "priority": 13,
+      "match_by": "filename",
+      "keywords": [
+        "岩板",
+        "石英石",
+        "大理石",
+        "石材",
+        "门槛石"
+      ],
+      "expert_ids": [
+        "exp_stone"
+      ],
+      "is_default": false,
+      "description": "文件名出现岩板/石英石/大理石/石材时选岩板石材专家。"
+    },
+    {
+      "id": "sm_sanitary",
+      "name": "卫浴 → 卫浴专家",
+      "enabled": true,
+      "priority": 14,
+      "match_by": "filename",
+      "keywords": [
+        "卫浴",
+        "洗手盆",
+        "浴缸",
+        "马桶",
+        "浴室柜",
+        "龙头",
+        "花洒"
+      ],
+      "expert_ids": [
+        "exp_sanitary"
+      ],
+      "is_default": false,
+      "description": "文件名出现卫浴/洗手盆/浴缸/马桶/龙头时选卫浴专家；自动补五金专家。"
+    },
+    {
+      "id": "sm_office",
+      "name": "办公桌屏 → 办公专家",
+      "enabled": true,
+      "priority": 15,
+      "match_by": "filename",
+      "keywords": [
+        "办公桌",
+        "工位",
+        "升降桌",
+        "屏风",
+        "会议桌",
+        "文件柜",
+        "前台"
+      ],
+      "expert_ids": [
+        "exp_office"
+      ],
+      "is_default": false,
+      "description": "文件名出现办公桌/工位/升降桌/屏风时选办公桌屏专家；自动补五金、灯饰专家。"
+    },
+    {
+      "id": "sm_outdoor",
+      "name": "户外藤编 → 户外专家",
+      "enabled": true,
+      "priority": 16,
+      "match_by": "filename",
+      "keywords": [
+        "户外",
+        "凉亭",
+        "葡萄架",
+        "廊架",
+        "防腐木",
+        "藤编"
+      ],
+      "expert_ids": [
+        "exp_outdoor"
+      ],
+      "is_default": false,
+      "description": "文件名出现户外/凉亭/防腐木/藤编时选户外藤编专家。"
+    },
+    {
+      "id": "sm_lighting",
+      "name": "灯饰灯带 → 灯饰专家",
+      "enabled": true,
+      "priority": 17,
+      "match_by": "filename",
+      "keywords": [
+        "灯带",
+        "筒灯",
+        "射灯",
+        "灯轨",
+        "镜前灯",
+        "开关插座"
+      ],
+      "expert_ids": [
+        "exp_lighting"
+      ],
+      "is_default": false,
+      "description": "文件名出现灯带/筒灯/射灯/灯轨时选灯饰灯带专家；自动补五金专家。"
+    },
+    {
+      "id": "sm_functional_chair",
+      "name": "办公椅功能椅 → 功能椅专家",
+      "enabled": true,
+      "priority": 18,
+      "match_by": "filename",
+      "keywords": [
+        "办公椅",
+        "功能椅",
+        "转椅",
+        "人体工学椅",
+        "椅背"
+      ],
+      "expert_ids": [
+        "exp_functional_chair"
+      ],
+      "is_default": false,
+      "description": "文件名出现办公椅/功能椅/转椅时选功能椅专家；自动补五金专家。"
+    },
+    {
+      "id": "sm_upholstery",
+      "name": "软体软包 → 软体专家",
+      "enabled": true,
+      "priority": 19,
+      "match_by": "filename",
+      "keywords": [
+        "软包",
+        "软体",
+        "海绵",
+        "扪皮",
+        "沙发皮",
+        "面料"
+      ],
+      "expert_ids": [
+        "exp_upholstery"
+      ],
+      "is_default": false,
+      "description": "文件名出现软包/软体/海绵/扪皮时选软体软包专家。"
+    },
+    {
+      "id": "sm_doorwin",
+      "name": "门窗 → 门窗专家",
+      "enabled": true,
+      "priority": 20,
+      "match_by": "filename",
+      "keywords": [
+        "门窗",
+        "断桥",
+        "铝合金门",
+        "铝合金窗",
+        "木门",
+        "钢门",
+        "推拉门",
+        "平开门"
+      ],
+      "expert_ids": [
+        "exp_doorwin"
+      ],
+      "is_default": false,
+      "description": "文件名出现门窗/断桥/木门/钢门时选门窗专家；自动补五金专家。"
+    },
+    {
+      "id": "sm_hardware",
+      "name": "五金金属 → 五金专家",
+      "enabled": true,
+      "priority": 30,
+      "match_by": "filename",
+      "keywords": [
+        "五金",
+        "钣金",
+        "焊接",
+        "车削",
+        "金属件",
+        "型材",
+        "管件"
+      ],
+      "expert_ids": [
+        "exp_hardware"
+      ],
+      "is_default": false,
+      "description": "文件名出现五金/钣金/焊接/车削/型材时选五金金属专家。"
+    },
+    {
+      "id": "sm_panel",
+      "name": "柜体板式 → 板式专家",
+      "enabled": true,
+      "priority": 40,
+      "match_by": "filename",
+      "keywords": [
+        "衣柜",
+        "橱柜",
+        "鞋柜",
+        "餐边柜",
+        "书柜",
+        "电视柜",
+        "浴室柜体",
+        "柜体",
+        "板式",
+        "门板",
+        "抽屉"
+      ],
+      "expert_ids": [
+        "exp_panel"
+      ],
+      "is_default": false,
+      "description": "文件名出现衣柜/橱柜/鞋柜/餐边柜/柜体/板式/门板时选板式家居专家。"
+    },
+    {
+      "id": "sm_mode_cad",
+      "name": "CAD 图纸 → 板式专家",
+      "enabled": true,
+      "priority": 80,
+      "match_by": "mode",
+      "modes": [
+        "cad"
+      ],
+      "keywords": [],
+      "expert_ids": [
+        "exp_panel"
+      ],
+      "is_default": false,
+      "description": "文件名没有命中品类时，CAD 图纸默认用板式家居专家（覆盖绝大多数柜体/板件图纸）。"
+    },
+    {
+      "id": "sm_mode_img",
+      "name": "图片扫描件 → 板式专家",
+      "enabled": true,
+      "priority": 81,
+      "match_by": "mode",
+      "modes": [
+        "img"
+      ],
+      "keywords": [],
+      "expert_ids": [
+        "exp_panel"
+      ],
+      "is_default": false,
+      "description": "图片/扫描件没有命中品类时，默认用板式家居专家。"
+    },
+    {
+      "id": "sm_mode_vlm",
+      "name": "VLM 解析 → 板式专家",
+      "enabled": true,
+      "priority": 82,
+      "match_by": "mode",
+      "modes": [
+        "vlm"
+      ],
+      "keywords": [],
+      "expert_ids": [
+        "exp_panel"
+      ],
+      "is_default": false,
+      "description": "VLM 模式没有命中品类时，默认用板式家居专家。"
+    },
+    {
+      "id": "sm_default",
+      "name": "兜底默认 → 板式专家",
+      "enabled": true,
+      "priority": 999,
+      "match_by": "default",
+      "keywords": [],
+      "modes": [],
+      "expert_ids": [
+        "exp_panel"
+      ],
+      "is_default": true,
+      "description": "所有规则都没命中时使用；默认板式家居专家，保证不会出现「没有专家」。"
+    }
+  ],
+  "cad_geom_rules": {
+    "min_contour_area_mm2": 100,
+    "min_line_length_mm": 5.0,
+    "text_near_line_distance_mm": 15.0,
+    "large_area_threshold_mm2": 10000000.0,
+    "min_valid_area_mm2": 20000.0,
+    "max_valid_area_mm2": 2000000.0,
+    "vertex_snap_distance_mm": 0.5,
+    "freecad_timeout_sec": 20,
+    "large_dxf_mb_threshold": 8.0,
+    "min_panel_thickness_mm": 1.5,
+    "max_panel_thickness_mm": 60.0,
+    "title_value_min_len": 2
+  },
+  "confirm_rules": {
+    "score_exact_match": 0.6,
+    "score_fuzzy_match": 0.25
+  },
+  "dim_chain_rules": {
+    "thickness_tol": 0.7,
+    "seam_max_mm": 3.2,
+    "trim_min_mm": 40.0,
+    "trim_max_mm": 60.0,
+    "body_min_mm": 150.0,
+    "body_max_mm": 1400.0,
+    "base_tol_mm": 1.0,
+    "axis_min_ratio": 0.85,
+    "min_segments": 2,
+    "max_gap_mm": 100.0,
+    "max_repair_k": 2,
+    "tol_rel": 0.005,
+    "low_confidence_threshold": 0.5,
+    "chain_thickness_mm": 18.0
+  },
+  "cabinet_rules": {
+    "thickness_mm": 18.0,
+    "drawer_face_thickness_mm": 18.0,
+    "back_thickness_mm": 9.0,
+    "seam_mm": 2.0,
+    "toe_height_mm": 100.0,
+    "shelf_pitch_mm": 320.0,
+    "counter_overhang_mm": 20.0,
+    "counter_thickness_mm": 12.0,
+    "tall_threshold_mm": 800.0,
+    "narrow_threshold_mm": 250.0,
+    "max_panel_len_mm": 2440.0,
+    "tall_door_split_mm": 1200.0,
+    "top_mode": "inset",
+    "back_mode": "overlay",
+    "base_shelf_n": 1,
+    "wall_shelf_n": 1,
+    "door_overlay_mm": 0.0,
+    "top_front_recess_mm": 27.0,
+    "shelf_depth_deduct_mm": 10.5,
+    "default_door_thickness_mm": 18.0
+  },
+  "rule_schema": "unified_craft_v1",
+  "manual_confirm_rules": {
+    "fields": "name|spec|material|qty",
+    "label_name": "名称",
+    "label_spec": "规格 / 尺寸",
+    "label_material": "材质",
+    "label_qty": "数量",
+    "label_thickness": "厚度",
+    "unknown_words": "待确认|待核对|未知|未识别|未命名|unidentified|unknown|n/a|问号|？|?",
+    "preflight_statuses": "incomplete|review"
+  },
+  "material_rules": [
+    {
+      "id": "sheet_metal",
+      "name": "钣金板件（五金）",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material",
+        "keywords": [
+          "垫片",
+          "钢板",
+          "冷板",
+          "薄板",
+          "厚板",
+          "铁板",
+          "铝板",
+          "不锈钢板",
+          "镀锌板"
+        ]
+      },
+      "priority": 5,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "wood_solid",
+      "name": "实木（原木）",
+      "enabled": true,
+      "match": {
+        "field": "material",
+        "keywords": [
+          "实木",
+          "原木",
+          "橡木",
+          "胡桃木",
+          "樱桃木",
+          "白蜡木",
+          "榉木",
+          "松木"
+        ]
+      },
+      "priority": 8,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "edge_band",
+      "name": "封边带/封边条",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material",
+        "keywords": [
+          "封边",
+          "封边条",
+          "封边带",
+          "封边木皮"
+        ]
+      },
+      "priority": 15,
+      "generate": false,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": false,
+      "goods_type": 3,
+      "category_code": "002",
+      "bom_template_code": "tymb",
+      "usage_mode": "length",
+      "process": {
+        "standard_processes": [
+          "封边"
+        ],
+        "process_codes": {},
+        "times": {},
+        "feed_route": "封边",
+        "routes": [
+          {
+            "name": "封边",
+            "processes": [
+              {
+                "name": "封边",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "route_categories": [
+          "封边"
+        ]
+      }
+    },
+    {
+      "id": "wood_panel",
+      "name": "板式家具板材",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material",
+        "keywords": [
+          "刨花板",
+          "中纤板",
+          "密度板",
+          "多层板",
+          "颗粒板",
+          "爱格板",
+          "饰面板",
+          "三聚氰胺",
+          "耐磨板",
+          "生态板",
+          "板材",
+          "PET板",
+          "吸塑板",
+          "板件",
+          "垫板",
+          "底板",
+          "挡板",
+          "侧板",
+          "顶板",
+          "面板",
+          "抽面板",
+          "柜体板",
+          "背板",
+          "隔板",
+          "层板",
+          "门板",
+          "木饰面"
+        ]
+      },
+      "priority": 15,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "handle_selfmade",
+      "name": "B类拉手（自制）",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material",
+        "keywords": [
+          "B类拉手",
+          "自制拉手",
+          "组装拉手"
+        ]
+      },
+      "priority": 20,
+      "generate": false,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": false,
+      "goods_type": 3,
+      "category_code": "0112",
+      "bom_template_code": "tymb",
+      "usage_mode": "",
+      "process": {
+        "standard_processes": [
+          "开料",
+          "打磨",
+          "组装"
+        ],
+        "process_codes": {},
+        "routes": [
+          {
+            "name": "开料",
+            "processes": [
+              {
+                "name": "开料",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "成型",
+            "processes": [
+              {
+                "name": "打磨",
+                "times": 1
+              }
+            ]
+          },
+          {
+            "name": "组装",
+            "processes": [
+              {
+                "name": "组装",
+                "times": 1
+              }
+            ]
+          }
+        ],
+        "feed_route": "开料",
+        "times": {},
+        "route_categories": [
+          "开料"
+        ]
+      }
+    },
+    {
+      "id": "tube",
+      "name": "管材（圆管/方管）",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "圆管",
+          "方管",
+          "矩形管",
+          "扁管",
+          "异型管",
+          "钢管",
+          "铁管",
+          "焊管",
+          "镀锌管",
+          "方通",
+          "矩形通",
+          "铁方通"
+        ]
+      },
+      "priority": 20,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "outdoor_wood",
+      "name": "户外防腐木/塑木",
+      "enabled": true,
+      "match": {
+        "field": "material",
+        "keywords": [
+          "防腐木",
+          "塑木",
+          "木塑",
+          "碳化木"
+        ]
+      },
+      "priority": 22,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "stone",
+      "name": "石材（大理石/岩板）",
+      "enabled": true,
+      "match": {
+        "field": "material",
+        "keywords": [
+          "大理石",
+          "岩板",
+          "花岗岩",
+          "石英石",
+          "石材"
+        ]
+      },
+      "priority": 4,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "profile",
+      "name": "型材（角钢/槽钢/铝型材）",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "角钢",
+          "槽钢",
+          "工字钢",
+          "方钢",
+          "扁钢",
+          "铝型材"
+        ]
+      },
+      "priority": 30,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "round_bar",
+      "name": "棒料（圆钢/圆棒）",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "圆钢",
+          "圆棒",
+          "棒料",
+          "拉杆",
+          "销轴",
+          "丝杆"
+        ]
+      },
+      "priority": 40,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "soft_furniture_material",
+      "name": "软体材料（海绵/皮革/布料）",
+      "enabled": true,
+      "match": {
+        "field": "material",
+        "keywords": [
+          "海绵",
+          "皮革",
+          "布料",
+          "面料",
+          "绒布",
+          "软包"
+        ]
+      },
+      "priority": 50,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "glass",
+      "name": "玻璃/亚克力",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "玻璃",
+          "亚克力",
+          "有机玻璃",
+          "树脂软镜",
+          "镜片",
+          "水银镜",
+          "银镜",
+          "穿衣镜",
+          "灰镜",
+          "茶镜",
+          "镜子"
+        ]
+      },
+      "priority": 3,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    },
+    {
+      "id": "purchased",
+      "name": "外购件（五金/配件/标准件）",
+      "enabled": true,
+      "match": {
+        "field": "name_or_material_or_spec",
+        "keywords": [
+          "螺丝",
+          "螺母",
+          "螺栓",
+          "合页",
+          "铰链",
+          "拉手",
+          "滑轮",
+          "执手",
+          "锁",
+          "小弹簧",
+          "拉簧",
+          "弹簧扣",
+          "导轨",
+          "滑道",
+          "气撑",
+          "液压杆",
+          "脚轮",
+          "脚垫",
+          "吸盘",
+          "水龙头",
+          "花洒",
+          "陶瓷洁具",
+          "台盆",
+          "马桶",
+          "光源",
+          "灯泡",
+          "LED灯",
+          "驱动器",
+          "镇流器",
+          "灯罩",
+          "胶水",
+          "钉子",
+          "自攻螺丝",
+          "三合一",
+          "偏心件",
+          "预埋件",
+          "其他五金",
+          "五金配件",
+          "装饰五金",
+          "洞洞板五金",
+          "挂钩五金",
+          "收纳五金",
+          "卫浴收纳",
+          "厨房收纳",
+          "水盆",
+          "龙头",
+          "锁具",
+          "米箱",
+          "厨电",
+          "不锈钢",
+          "移门五金",
+          "连接五金",
+          "门锁",
+          "锁体",
+          "连接件",
+          "连接角码",
+          "角码",
+          "紧固件",
+          "螺钉",
+          "密封条",
+          "毛条",
+          "滑轨",
+          "灯带",
+          "拉篮",
+          "调直器",
+          "挂衣杆",
+          "抽屉",
+          "支撑脚",
+          "包装",
+          "纸箱",
+          "泡沫",
+          "珍珠棉",
+          "胶带",
+          "标签",
+          "五金",
+          "门吸",
+          "堵孔件",
+          "膨胀螺丝",
+          "木栓",
+          "连接铁片"
+        ]
+      },
+      "priority": 90,
+      "generate": false,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": false
+    },
+    {
+      "id": "default_leaf",
+      "name": "默认：叶子节点都派生材料",
+      "enabled": true,
+      "match": {
+        "field": "always_leaf",
+        "keywords": []
+      },
+      "priority": 999,
+      "generate": true,
+      "material_type": "",
+      "rows": [
+        {
+          "name": "{material}",
+          "spec": "",
+          "unit": ""
+        }
+      ],
+      "needs_leaf_only": true
+    }
+  ]
+}

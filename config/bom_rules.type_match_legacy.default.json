@@ -1,0 +1,562 @@
+[
+  {
+    "id": "T01",
+    "name": "板材类",
+    "enabled": true,
+    "keywords": [
+      "耐磨板",
+      "生态板",
+      "板材",
+      "PET板",
+      "吸塑板"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 32,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "001"
+  },
+  {
+    "id": "T02",
+    "name": "封边带",
+    "enabled": true,
+    "keywords": [
+      "封边条",
+      "封边带",
+      "ABS封边",
+      "封边"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 34,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "002"
+  },
+  {
+    "id": "T03",
+    "name": "PVC膜皮",
+    "enabled": true,
+    "keywords": [
+      "PVC膜皮",
+      "膜皮",
+      "PVC膜"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 36,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "003"
+  },
+  {
+    "id": "T04",
+    "name": "玻璃水银镜",
+    "enabled": true,
+    "keywords": [
+      "树脂软镜",
+      "镜片",
+      "水银镜",
+      "银镜",
+      "穿衣镜"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 38,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "004"
+  },
+  {
+    "id": "T05",
+    "name": "灯具",
+    "enabled": true,
+    "keywords": [
+      "C类灯具",
+      "A类灯具",
+      "B类灯具",
+      "灯具",
+      "LED灯",
+      "灯条",
+      "灯带",
+      "灯"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 25,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "005"
+  },
+  {
+    "id": "T06",
+    "name": "灯具配件",
+    "enabled": true,
+    "keywords": [
+      "灯具配件",
+      "灯配件",
+      "灯座",
+      "驱动器",
+      "电力轨道",
+      "适配器",
+      "门碰感应开关",
+      "触碰开关",
+      "人体红外"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 12,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "006"
+  },
+  {
+    "id": "T07",
+    "name": "结构五金",
+    "enabled": true,
+    "keywords": [
+      "结构五金",
+      "翻门",
+      "折叠五金",
+      "电动开合",
+      "角码",
+      "连接件",
+      "固定件"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 60,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "007"
+  },
+  {
+    "id": "T08",
+    "name": "铰链",
+    "enabled": true,
+    "keywords": [
+      "铰链",
+      "合页"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 40,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "008"
+  },
+  {
+    "id": "T09",
+    "name": "拉篮",
+    "enabled": true,
+    "keywords": [
+      "拉篮",
+      "拉蓝",
+      "地柜拉篮",
+      "吊柜拉篮",
+      "转角柜拉篮",
+      "高柜拉篮"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 42,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "009"
+  },
+  {
+    "id": "T10",
+    "name": "调直器",
+    "enabled": true,
+    "keywords": [
+      "调直器",
+      "调直"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 44,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "010"
+  },
+  {
+    "id": "T11",
+    "name": "拉手",
+    "enabled": true,
+    "keywords": [
+      "拉手",
+      "扣手"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 90,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "011"
+  },
+  {
+    "id": "T12",
+    "name": "A类拉手",
+    "enabled": true,
+    "keywords": [
+      "A类拉手",
+      "单孔拉手",
+      "隐藏扣手",
+      "芬尼尔",
+      "芬妮尔",
+      "方铝",
+      "A696"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 18,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "0111"
+  },
+  {
+    "id": "T13",
+    "name": "B类拉手（自制加工类）",
+    "enabled": true,
+    "keywords": [
+      "B类拉手",
+      "通用拉手",
+      "拉手堵头",
+      "CBH"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 20,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "0112"
+  },
+  {
+    "id": "T14",
+    "name": "C类拉手（多尺寸规格）",
+    "enabled": true,
+    "keywords": [
+      "C类拉手",
+      "铣型拉手",
+      "流光拉手",
+      "方铣",
+      "不铣",
+      "长指"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 22,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "0113"
+  },
+  {
+    "id": "T15",
+    "name": "柜体免拉手型材",
+    "enabled": true,
+    "keywords": [
+      "铝线封盖",
+      "箱体铝线",
+      "拉手链接件",
+      "免拉手链接件"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 10,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "0114"
+  },
+  {
+    "id": "T16",
+    "name": "铝材类（厂内安装）",
+    "enabled": true,
+    "keywords": [
+      "铝材",
+      "铝型材",
+      "铝线",
+      "铝框",
+      "铝条",
+      "铝-",
+      "铝合金"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 46,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "012"
+  },
+  {
+    "id": "T17",
+    "name": "木抽滑轨",
+    "enabled": true,
+    "keywords": [
+      "木抽滑轨",
+      "滑轨",
+      "导轨",
+      "托底轨",
+      "三节轨"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 50,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "014"
+  },
+  {
+    "id": "T18",
+    "name": "成品抽屉",
+    "enabled": true,
+    "keywords": [
+      "成品抽屉",
+      "抽帮",
+      "抽盒",
+      "抽屉附属配件"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 52,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "015"
+  },
+  {
+    "id": "T19",
+    "name": "支撑类",
+    "enabled": true,
+    "keywords": [
+      "结构支撑五金",
+      "支撑",
+      "支腿",
+      "吊码",
+      "隔板托",
+      "层板托",
+      "支脚"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 54,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "016"
+  },
+  {
+    "id": "T20",
+    "name": "挂衣杆类",
+    "enabled": true,
+    "keywords": [
+      "挂衣杆",
+      "衣通",
+      "C类挂衣杆",
+      "B类挂衣杆",
+      "A类挂衣杆"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 56,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "017"
+  },
+  {
+    "id": "T21",
+    "name": "B类五金",
+    "enabled": false,
+    "keywords": [
+      "B类五金"
+    ],
+    "goods_type": 2,
+    "match_field": "name",
+    "priority": 100,
+    "note": "ERP 类别候选：默认停用，确认可命中后再启用；关键字=类别名。",
+    "category_code": "018"
+  },
+  {
+    "id": "T22",
+    "name": "铝框玻璃层板",
+    "enabled": true,
+    "keywords": [
+      "铝框玻璃层板",
+      "铝框玻璃",
+      "玻璃层板",
+      "铝框层板"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 66,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "019"
+  },
+  {
+    "id": "T23",
+    "name": "其他五金",
+    "enabled": true,
+    "keywords": [
+      "其他五金",
+      "五金配件",
+      "装饰五金",
+      "洞洞板五金",
+      "挂钩五金",
+      "收纳五金",
+      "卫浴收纳",
+      "厨房收纳",
+      "水盆",
+      "龙头",
+      "锁具",
+      "米箱",
+      "厨电",
+      "不锈钢",
+      "移门五金",
+      "连接五金"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 95,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "020"
+  },
+  {
+    "id": "T24",
+    "name": "铝材类（现场安装）",
+    "enabled": true,
+    "keywords": [
+      "铝踢脚",
+      "踢脚板",
+      "铝踢脚板"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 48,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "021"
+  },
+  {
+    "id": "T25",
+    "name": "防水铝箔",
+    "enabled": true,
+    "keywords": [
+      "防水铝箔",
+      "铝箔",
+      "铝铂",
+      "自粘铝箔",
+      "滤水板"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 64,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "022"
+  },
+  {
+    "id": "T26",
+    "name": "包装耗材",
+    "enabled": true,
+    "keywords": [
+      "包装",
+      "纸箱",
+      "纸皮",
+      "保丽龙",
+      "汽泡膜",
+      "珍珠棉"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 62,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "098"
+  },
+  {
+    "id": "T27",
+    "name": "铝框门",
+    "enabled": true,
+    "keywords": [
+      "铝框门",
+      "铝框玻璃门",
+      "铝框柜门",
+      "外协铝框门"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 5,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "099"
+  },
+  {
+    "id": "T28",
+    "name": "外协通用",
+    "enabled": true,
+    "keywords": [
+      "外协通用",
+      "米诺斯",
+      "帕里斯",
+      "魔镜",
+      "恒格"
+    ],
+    "goods_type": 2,
+    "match_field": "any",
+    "priority": 70,
+    "note": "75,236 条物料名称分析（2026-11-23）",
+    "category_code": "540"
+  },
+  {
+    "id": "T29",
+    "name": "半成品",
+    "enabled": false,
+    "keywords": [
+      "半成品"
+    ],
+    "goods_type": 3,
+    "match_field": "name",
+    "priority": 100,
+    "note": "ERP 类别候选：默认停用，确认可命中后再启用；关键字=类别名。",
+    "category_code": "BCP01"
+  },
+  {
+    "id": "T30",
+    "name": "通用类别",
+    "enabled": false,
+    "keywords": [
+      "通用类别"
+    ],
+    "goods_type": 1,
+    "match_field": "name",
+    "priority": 100,
+    "note": "ERP 类别候选：默认停用，确认可命中后再启用；关键字=类别名。",
+    "category_code": "CP001"
+  },
+  {
+    "id": "T31",
+    "name": "产品",
+    "enabled": false,
+    "keywords": [
+      "产品"
+    ],
+    "goods_type": 1,
+    "match_field": "name",
+    "priority": 100,
+    "note": "ERP 类别候选：默认停用，确认可命中后再启用；关键字=类别名。",
+    "category_code": "Fg Sort"
+  },
+  {
+    "id": "T32",
+    "name": "部件",
+    "enabled": false,
+    "keywords": [
+      "部件"
+    ],
+    "goods_type": 3,
+    "match_field": "name",
+    "priority": 100,
+    "note": "ERP 类别候选：默认停用，确认可命中后再启用；关键字=类别名。",
+    "category_code": "Pt Sort"
+  },
+  {
+    "id": "T33",
+    "name": "材料",
+    "enabled": false,
+    "keywords": [
+      "材料"
+    ],
+    "goods_type": 2,
+    "match_field": "name",
+    "priority": 100,
+    "note": "ERP 类别候选：默认停用，确认可命中后再启用；关键字=类别名。",
+    "category_code": "Rm Sort"
+  },
+  {
+    "id": "T34",
+    "name": "通用部件",
+    "enabled": false,
+    "keywords": [
+      "通用部件"
+    ],
+    "goods_type": 3,
+    "match_field": "name",
+    "priority": 100,
+    "note": "ERP 类别候选：默认停用，确认可命中后再启用；关键字=类别名。",
+    "category_code": "TY01"
+  }
+]

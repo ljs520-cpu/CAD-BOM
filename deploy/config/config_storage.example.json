@@ -1,0 +1,27 @@
+{
+  "_说明": "日志与产物目录配置模板（复制为项目根 config_storage.json 后按服务器实际改）。日志目录相对路径锚定项目根（不是启动目录）。三级优先级：环境变量 > 本文件 > 代码内置默认。",
+
+  "logs": {
+    "_说明": "日志目录与各日志文件名；auto_clean 控制历史归档自动清理，retention_days/max_total_mb 控制保留天数与总量上限。共享错误日志始终保留。",
+    "dir": "logs",
+    "auto_clean": true,
+    "retention_days": 14,
+    "max_total_mb": 100,
+    "files": {
+      "web_backend": "web_backend.log",
+      "worker_mark": "worker_mark.log",
+      "parse_traceback": "parse_worker_traceback.log",
+      "server_lock": "web_server.lock",
+      "valuation_traceback": "_valuation_traceback.log"
+    }
+  },
+
+  "storage": {
+    "_说明": "部署必填！result_root 必须改成服务器上**真实存在、服务账号有写权限**的绝对路径（如 D:/CAD_BOM_Results）。留空或写项目根/解析结果 意味着解析产物会落在程序目录下。cache_dir 写相对路径时挂在项目根之下。",
+    "result_root": "D:/CAD_BOM_Results",
+    "export_dir": "",
+    "cache_dir": ".cache",
+    "docs_dir": "",
+    "upload_dir": ""
+  }
+}

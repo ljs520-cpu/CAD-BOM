@@ -1,0 +1,6 @@
+# 知识库（DINOv2 + FAISS）可选依赖
+# 已含在 requirements.txt 的 numpy / pillow 不重复；torch 必须走 CPU 轮子，
+# 否则 Windows 默认会拉 CUDA 版本，安装包大很多。
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+faiss-cpu==1.16.0

@@ -1,0 +1,130 @@
+/* ================================================================
+   ★ 2026-11-05 全局表格样式 —— Notion 极简风格
+   
+   设计原则（来自已踩坑经验）：
+   1. 无竖向边框，仅保留横向细灰线 —— 视觉干净，贴近 Notion
+   2. 表头浅灰加粗、悬浮行浅色背景 —— 引导视线但不刺眼
+   3. table-layout: fixed + 每列有 min-width —— 列宽稳定不被挤压
+   4. 外层 overflow-x: auto —— 列多时自然横向滚动
+   5. 用 repeat(N, minmax(Npx, auto)) 而非 1fr —— 让内容真实撑开容器
+      （1fr 会主动吞掉溢出、消灭横向滚动，踩过坑！）
+   6. 表头 sticky + 和 tbody 在同一滚动容器 —— 表头随横向滚动同步
+   
+   使用方式：任何 <table class="ntbl"> 自动套用；.ntbl-tree 额外处理树形展开
+   ================================================================ */
+
+/* ---------- 容器：负责横向滚动 ---------- */
+.ntbl-wrap{
+  position:relative;
+  width:100%;
+  overflow-x:auto;           /* 单一横向滚动层 —— 表头 tbody 共享 */
+  overflow-y:visible;        /* 纵向允许溢出（让 sticky 生效） */
+  border:1px solid #e4e9f2;
+  border-radius:10px;
+  background:#fff;
+}
+.ntbl-wrap::-webkit-scrollbar{height:8px}
+.ntbl-wrap::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:4px}
+.ntbl-wrap::-webkit-scrollbar-track{background:#f3f4f6}
+
+/* ---------- 表格本身 ---------- */
+.ntbl{
+  width:max-content;         /* ★ 关键：让表格可以比容器宽 → 横向滚动 */
+  min-width:100%;            /* 但不小于容器宽 → 列少时撑满 */
+  table-layout:fixed;        /* 列宽稳定、由 colgroup 控制 */
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:13.5px;
+  color:#1f2937;
+}
+
+/* ---------- 表头 ---------- */
+.ntbl thead th{
+  position:sticky;top:0;z-index:9;
+  background:#f5f7fb;
+  color:#374151;font-weight:600;
+  text-align:left;
+  padding:10px 12px;
+  border-bottom:2px solid #e4e9f2;
+  border-right:none;
+  white-space:nowrap;
+  user-select:none;
+}
+.ntbl thead th:last-child{border-right:none}
+
+/* ---------- 数据行 ---------- */
+.ntbl tbody td{
+  padding:9px 12px;
+  border-bottom:1px solid #f1f5f9;    /* 仅横向细灰线 */
+  border-right:none;
+  vertical-align:middle;
+  white-space:nowrap;                /* 默认不换行，长内容用户自己拖列宽 */
+  overflow:hidden;text-overflow:ellipsis;
+}
+.ntbl tbody tr:hover td{background:#fafbfe}
+.ntbl tbody tr:last-child td{border-bottom:none}
+
+/* ---------- 列宽拖拽手柄 ---------- */
+.ntbl th[data-col]{position:relative;cursor:col-resize}
+.ntbl th[data-col]::after{
+  content:"";position:absolute;right:-3px;top:0;bottom:0;width:6px;
+  cursor:col-resize;background:transparent;transition:background .15s;
+}
+.ntbl th[data-col]:hover::after,.ntbl th[data-col].cr-dragging::after{
+  background:#2f6bff;border-radius:3px;
+}
+
+/* ---------- 树形表格：缩进 + 展开图标 ---------- */
+.ntbl-tree tr.is-group td{background:#fafbfe;font-weight:600}
+.ntbl-tree tr.is-process td{color:#64748b;font-style:italic}
+.ntbl-tree tr.is-part td{}
+.ntbl-tree .t-indent{display:inline-block;width:16px}
+.ntbl-tree .t-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:4px;
+  cursor:pointer;color:#94a3b8;font-size:11px;
+  transition:transform .15s, background .15s;
+}
+.ntbl-tree .t-toggle:hover{background:#eef3ff;color:#2f6bff}
+.ntbl-tree .t-toggle.is-open{transform:rotate(90deg)}
+
+/* ---------- 状态徽章 ---------- */
+.ntbl .badge{
+  display:inline-block;padding:1px 7px;border-radius:99px;font-size:12px;font-weight:500;
+  white-space:nowrap;
+}
+.ntbl .badge-green{background:#e9f9ef;color:#16a34a}
+.ntbl .badge-red{background:#fef2f2;color:#dc2626}
+.ntbl .badge-gray{background:#f1f5f9;color:#64748b}
+.ntbl .badge-blue{background:#eef3ff;color:#2f6bff}
+.ntbl .badge-orange{background:#fff7ed;color:#d97706}
+
+/* ---------- 操作列 ---------- */
+.ntbl td.op{white-space:nowrap;text-align:right;max-width:140px}
+.ntbl td.op .btn-mini{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:3px 8px;font-size:12px;
+  border:1px solid #e4e9f2;border-radius:6px;background:#fff;
+  cursor:pointer;color:#374151;transition:all .15s;
+}
+.ntbl td.op .btn-mini:hover{border-color:#2f6bff;color:#2f6bff;background:#eef3ff}
+
+/* ---------- 分页 ---------- */
+.ntbl-pager{
+  display:flex;align-items:center;gap:6px;padding:12px 0 4px;
+  font-size:13px;color:#64748b;
+}
+.ntbl-pager .pg-btn{
+  padding:5px 10px;border:1px solid #e4e9f2;border-radius:6px;
+  background:#fff;cursor:pointer;color:#374151;text-decoration:none;
+  transition:all .15s;min-width:28px;text-align:center;
+}
+.ntbl-pager .pg-btn:hover:not(:disabled){border-color:#2f6bff;color:#2f6bff}
+.ntbl-pager .pg-btn.active{background:#2f6bff;color:#fff;border-color:#2f6bff}
+.ntbl-pager .pg-btn:disabled{opacity:.4;cursor:not-allowed}
+.ntbl-pager .pg-info{margin-left:auto}
+
+/* ---------- 空态 ---------- */
+.ntbl-empty{
+  padding:40px;text-align:center;color:#94a3b8;font-size:14px;
+}

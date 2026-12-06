@@ -1,0 +1,43 @@
+# 运行时依赖（2026-11-30 清理：只保留系统实际 import 的包）
+# 安装：pip install -r requirements.txt
+# 构建 exe 另装：pip install -r requirements-build.txt
+fastapi==0.141.1
+uvicorn==0.53.0
+starlette==1.7.0
+python-multipart==0.0.32
+pydantic==2.13.5
+
+SQLAlchemy==2.0.54
+pyodbc==5.3.0
+pywin32==312; sys_platform == "win32"   # Word COM 标准文档导出（backend/standard_doc.py）
+redis==8.1.0
+
+ezdxf==1.4.4
+cadrender==0.2.0
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+cadquery-ocp-proxy==7.9.3.1.1
+
+pillow==13.0.0
+opencv-python==5.0.0.93
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+shapely==2.1.2
+matplotlib==3.11.2
+openpyxl==3.1.5
+trimesh==5.1.0
+
+pymupdf==1.28.2
+rapidocr-onnxruntime==1.2.3
+onnxruntime==1.31.0
+
+openai==3.19.2
+requests==2.34.2
+curl_cffi==0.17.0
+playwright==1.65.2
+rembg==2.0.88
+
+Jinja2==3.1.6
+fonttools==4.66.0
+msgpack==1.2.2

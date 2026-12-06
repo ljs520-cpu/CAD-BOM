@@ -1,0 +1,91 @@
+# ==============================================================================
+# CAD->BOM 家具算价系统 · 服务器部署依赖（最小集）
+# ==============================================================================
+# 适用范围：只部署 CAD→BOM 项目（不含 grzsk 知识库应用、不含 3D 建模旁支）
+# 生成方式：deploy/tools/import_closure.py（入口 web_gui.py 运行时导入闭包）
+#           + deploy/tools/probe_deps.py（真实 import 探测）
+# 版本锁定：与开发机 .venv 实测版本一致（Python 3.13.15 / Windows x64）
+#
+# 安装：
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements-deploy.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+#
+# ⚠ ODBC 驱动不是 pip 包，必须单独装（见 deploy/README.md「环境清单」）：
+#   Microsoft ODBC Driver 18 for SQL Server（Windows / Linux 均需）
+# ==============================================================================
+
+# ---------- Web 服务（必需） ----------
+fastapi==0.141.1              # HTTP 框架
+uvicorn==0.53.0               # ASGI 服务器
+starlette==1.7.0              # fastapi 底座
+pydantic==2.13.5              # 请求/响应模型校验
+pydantic_core==2.46.5         # pydantic 核心（编译轮子）
+annotated-types==0.8.0        # pydantic 类型注解
+python-multipart==0.0.32      # ★ 必需：UploadFile 表单上传（DWG/PDF 上传接口）
+
+# ---------- 数据库（必需） ----------
+SQLAlchemy==2.0.54            # ORM + 连接串
+pyodbc==5.3.0                 # ★ 必需：SQL Server ODBC 驱动绑定
+pywin32==312; sys_platform == "win32" # Word COM 标准文档导出（backend/standard_doc.py）
+
+# ---------- CAD / DXF 解析（必需） ----------
+ezdxf==1.4.4                  # DXF 实体解析、几何计算
+cadrender==0.2.0              # 图纸检查快速总览（Rust 直读 DWG/DXF，不进解析高清链路）
+
+# ---------- 几何计算（必需） ----------
+shapely==2.1.2                # 多边形/线段拓扑运算
+numpy==2.5.3                  # 数值计算（ezdxf/shapely/trimesh 依赖）
+
+# ---------- 图像 / PDF（必需） ----------
+pillow==12.3.0                # 图片读写（PDF 渲染页、图框预览）
+pymupdf==1.28.2               # PDF 解析与页面渲染
+opencv-python==5.0.0.93       # BOM 渲染 / 图纸轮廓提取
+
+# ---------- 矢量 PDF 无文字层时的 OCR（cad 图纸模式第三类输入需要） ----------
+#   谁用：backend/pdf_vector_facts.py —— DWG/DXF 之外的「矢量 PDF 图纸」事实层。
+#   影响面：PDF 有文字层时直接读 span，**不碰这几个包**；只有文字被画成曲线
+#           （全轮廓化）才走整页 OCR。**没装不会崩** —— 抛 PdfFactsUnavailable，
+#           调用方自动回退旧的整页 VLM 路径（慢且规格靠运气）。
+#   装不上时优先保 rapidocr-onnxruntime；onnxruntime/pyclipper/PyYAML 是它的依赖，
+#   pip 会自动带（这里显式锁版本，只为和开发机实测一致）。
+rapidocr-onnxruntime==1.2.3   # 中文图纸 OCR（det+rec）
+onnxruntime==1.31.0           # rapidocr 推理后端（自动依赖，显式锁定）
+pyclipper==1.4.0              # 文字框裁剪（自动依赖）
+PyYAML==6.0.3                 # rapidocr 配置读取（自动依赖）
+
+# ---------- 报表 / 导出（必需） ----------
+openpyxl==3.1.5               # Excel 报价单导出与解析
+
+# ---------- VLM 客户端（必需：AI 读图 / 语义解析） ----------
+openai==3.19.2                # OpenAI 兼容 SDK（对接私有 MaaS / 百炼）
+httpx==0.28.1                 # openai SDK 底层 HTTP
+requests==2.34.2              # HTTP 客户端（部分接口直连）
+certifi==2026.7.22            # TLS 根证书
+idna==3.20                    # 域名编码（httpx 依赖）
+h11==0.16.0                   # HTTP/1.1 协议（httpx 依赖）
+sniffio==1.3.1                # 异步 I/O（httpx 依赖）
+anyio==4.15.1                 # 异步框架（httpx/starlette 依赖）
+typing_extensions==4.16.0      # 类型注解后向兼容
+
+# ---------- 绘图 / 字体（必需：BOM 图纸渲染） ----------
+matplotlib==3.11.2            # BOM 示意图渲染
+fonttools==4.66.0             # 字体子集化（engine_bom 嵌入中文字体）
+contourpy==1.4.0              # matplotlib 依赖
+cycler==0.12.1                # matplotlib 依赖
+kiwisolver==1.5.1             # matplotlib 依赖
+packaging==26.3               # matplotlib 依赖
+pyparsing==3.3.3              # matplotlib 依赖
+python-dateutil==2.9.0.post0  # matplotlib 依赖
+six==1.17.0                   # matplotlib 依赖
+
+# ---------- 3D 网格（可选：仅当启用 3D 重建 tab 时需要） ----------
+# 核心 CAD→BOM 链路不依赖；若要开 3D 重建，取消下面两行注释
+# trimesh==5.1.0
+# networkx==3.7
+
+# ---------- 模型训练（可选：只在开发机跑，服务器不需要） ----------
+# scipy 只有 biz_skill_ml.train()（技能多标签模型训练）用得到；
+# 服务器侧的 /api/skills/save-labels 只做 JSONL 落盘，**不需要 scipy**
+# （已把 scipy 从该模块顶层挪进 _fit_ovr，缺它也不会 500）。
+# 要在开发机重训模型时才装：
+# scipy==1.18.1

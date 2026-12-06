@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% import "macros/table.html" as table %}
+
+{% block body %}
+<div style="padding:32px 40px;font-family:'Microsoft YaHei',system-ui,sans-serif">
+  <h2 style="margin:0 0 8px;font-size:22px;color:#1f2937">{{ page_title }}</h2>
+  <p style="color:#64748b;font-size:13px;margin-bottom:20px">
+    树表示范 —— Alpine.js 控制展开/折叠；全量渲染不分页；▶ 图标点击切换子节点显隐
+  </p>
+
+  {# ===== 核心：用 tree_flat 宏渲染树形表 ===== #}
+  {{ table.tree_flat("bom-tree", columns, flat_list) }}
+
+  <p style="margin-top:24px;color:#94a3b8;font-size:12px">
+    💡 树形表绝对不分页（分页会断裂父子关系）；所有节点一次性渲染到 DOM，展开/折叠靠 <code>x-show</code> 属性控制
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+# WelcomeScreen 应用版本（common/version.py 读取；增量包脚本以此处 BASELINE_TAG 为基线）
+WELCOMESCREEN_VERSION = v1.3-20261125
+BASELINE_TAG = v1.2-20261101
+RELEASE_DATE = 2026-11-25

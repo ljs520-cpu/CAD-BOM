@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% import "macros/table.html" as table %}
+
+{% block body %}
+<div style="padding:32px 40px;max-width:1200px;margin:0 auto;font-family:'Microsoft YaHei',system-ui,sans-serif">
+  <h2 style="margin:0 0 8px;font-size:22px;color:#1f2937">{{ page_title }}</h2>
+  <p style="color:#64748b;font-size:13px;margin-bottom:20px">
+    扁平表示范 —— HTMX 实现无刷新分页（点页码 hx-get → hx-swap 局部替换表格区域）
+  </p>
+
+  {# ===== 核心：用 flat_paged 宏渲染表格 + 分页 ===== #}
+  {{ table.flat_paged("gs-table", columns, pager, hx_endpoint) }}
+
+  <p style="margin-top:24px;color:#94a3b8;font-size:12px">
+    💡 分页请求参数：<code>?page=N&amp;size=M</code>；列宽可拖拽；浏览器前进/后退按钮正常工作（hx-push-url）
+  </p>
+</div>
+{% endblock %}
